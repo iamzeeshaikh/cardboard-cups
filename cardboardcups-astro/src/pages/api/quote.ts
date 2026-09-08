@@ -9,6 +9,8 @@
 import type { APIRoute } from 'astro';
 import nodemailer from 'nodemailer';
 
+const LEAD_RECIPIENTS = ['shanimazhar82@gmail.com', 'dev@zeecustomboxes.com'] as const;
+
 export const prerender = false;
 
 const MAX_UPLOAD = 8 * 1024 * 1024;
@@ -171,13 +173,12 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const port = Number(env('SMTP_PORT') ?? 587);
   const user = env('SMTP_USER');
   const pass = env('SMTP_PASS');
-  const to = env('SMTP_TO');
   const fromEmail = env('SMTP_FROM_EMAIL');
   const fromName = env('SMTP_FROM_NAME') ?? 'Cardboard Cups Website';
 
   // A visitor who filled the form in good faith always lands on /thank-you/.
   // Delivery problems are ours, not theirs — they are logged, never shown.
-  if (!host || !user || !pass || !to || !fromEmail) {
+  if (!host || !user || !pass || !fromEmail) {
     console.error('[quote] SMTP environment is incomplete — enquiry NOT delivered', {
       name, email, phone, productName, source, message,
     });
@@ -201,7 +202,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     });
     await transport.sendMail({
       from: { name: headerSafe(fromName), address: fromEmail },
-      to,
+      to: [...LEAD_RECIPIENTS],
       replyTo: { name: headerSafe(name), address: email },
       subject: headerSafe(
         productName ? `Quote request: ${productName}` : `Website enquiry from ${name}`,
