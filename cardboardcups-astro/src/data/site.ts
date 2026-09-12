@@ -153,10 +153,9 @@ export const NAV: NavItem[] = [
       { label: 'Cardboard Cup Carriers', href: '/product/cardboard-cup-carriers/' },
     ],
   },
-  { label: 'Blog', href: '/blog/' },
-  { label: 'About', href: '/about-us/' },
-  { label: 'Contact', href: '/contact-us/' },
 ];
+
+/** Blog, About and Contact live in the footer and the mobile menu's contact block, not the main bar. */
 
 /** Category cards for the mega menu — one image per category column. */
 export const NAV_FEATURE: Record<string, { image: string; alt: string; blurb: string }> = {

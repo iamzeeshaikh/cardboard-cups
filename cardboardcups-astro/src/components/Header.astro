@@ -106,6 +106,9 @@ const isCurrent = (href: string) =>
         }
       </ul>
       <div class="nav__mobile-contact">
+        <a href="/blog/">Blog</a>
+        <a href="/about-us/">About us</a>
+        <a href="/contact-us/">Contact</a>
         <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
         <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
       </div>
@@ -166,7 +169,7 @@ const isCurrent = (href: string) =>
     white-space: nowrap;
   }
   .topbar__contact a:hover { color: var(--gold); }
-  @media (max-width: 1024px) {
+  @media (max-width: 1200px) {
     .topbar__usps li:nth-child(n + 3) { display: none; }
     .topbar__contact a:nth-child(2) { display: none; }
   }
@@ -197,10 +200,10 @@ const isCurrent = (href: string) =>
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    min-height: 80px;
+    min-height: 92px;
   }
   .header__logo { display: inline-flex; flex: none; }
-  .header__logo :global(img) { width: 176px; max-width: 44vw; height: auto; }
+  .header__logo :global(img) { width: 250px; max-width: 46vw; height: auto; }
 
   .header__actions { display: flex; align-items: center; gap: 14px; flex: none; }
   .header__phone {
@@ -350,7 +353,7 @@ const isCurrent = (href: string) =>
   .submenu__feature-text { display: grid; gap: 2px; font-size: 13px; color: var(--muted); line-height: 1.4; }
   .submenu__feature-text strong { font-size: 14px; }
 
-  @media (hover: hover) and (min-width: 1301px) {
+  @media (hover: hover) and (min-width: 1101px) {
     .nav__item--has-children:hover .submenu { display: grid; }
   }
   .submenu[data-open] { display: grid; }
@@ -359,7 +362,7 @@ const isCurrent = (href: string) =>
   /* Nine menu items plus the phone block do not fit below ~1500px; the number
      stays in the top bar and the mobile menu. */
   .header__phone { display: none; }
-  @media (max-width: 1300px) {
+  @media (max-width: 1100px) {
     .header__toggle { display: block; }
     .header__phone { display: none; }
     .header__inner { gap: 12px; min-height: 68px; }
@@ -416,8 +419,9 @@ const isCurrent = (href: string) =>
     .nav__mobile-contact a { color: var(--ink); text-decoration: none; }
   }
   @media (max-width: 480px) {
-    .header__cta { padding: 10px 14px; font-size: 13px; }
-    .header__logo :global(img) { width: 160px; }
+    .header__inner { gap: 8px; }
+    .header__cta { padding: 9px 12px; font-size: 12.5px; }
+    .header__logo :global(img) { width: 150px; max-width: 38vw; }
   }
 </style>
 
