@@ -2083,6 +2083,16 @@
    }
   ]
  },
+ "/wp-content/uploads/2026/09/cardboard-cups-logo-light.png": {
+  "width": 478,
+  "height": 212,
+  "srcset": [
+   {
+    "url": "/wp-content/uploads/2026/09/cardboard-cups-logo-light-400w.webp",
+    "w": 400
+   }
+  ]
+ },
  "/wp-content/uploads/woocommerce-placeholder.webp": {
   "width": 1200,
   "height": 1200,

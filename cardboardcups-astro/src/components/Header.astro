@@ -1,8 +1,11 @@
 ---
 import { NAV, NAV_FEATURE, LOGO, TOPBAR, CTA, CONTACT, WHATSAPP_HREF } from '../data/site';
 import SmartImage from './SmartImage.astro';
+import products from '../data/products.json';
 
 const path = Astro.url.pathname;
+/** First product image by URL, for the dropdown thumbnails. */
+const thumbByUrl = new Map(products.map((p) => [p.url, p.images[0]]));
 const isCurrent = (href: string) =>
   href === '/' ? path === '/' : path === href || path.startsWith(href);
 ---
@@ -66,13 +69,21 @@ const isCurrent = (href: string) =>
                     </button>
                     <div class="submenu">
                       <ul class="submenu__list">
-                        {item.children.map((child) => (
-                          <li>
-                            <a href={child.href} aria-current={path === child.href ? 'page' : undefined}>
-                              {child.label}
-                            </a>
-                          </li>
-                        ))}
+                        {item.children.map((child) => {
+                          const thumb = thumbByUrl.get(child.href);
+                          return (
+                            <li>
+                              <a href={child.href} aria-current={path === child.href ? 'page' : undefined}>
+                                {thumb && (
+                                  <span class="submenu__thumb">
+                                    <SmartImage src={thumb.src} alt="" sizes="44px" ratio="1/1" />
+                                  </span>
+                                )}
+                                <span>{child.label}</span>
+                              </a>
+                            </li>
+                          );
+                        })}
                         <li class="submenu__all">
                           <a href={item.href} class="link-arrow">View all {item.label.toLowerCase()}</a>
                         </li>
@@ -302,8 +313,10 @@ const isCurrent = (href: string) =>
   .submenu__list { margin: 0; padding: 4px 0; list-style: none; columns: 1; }
   .submenu__list li { margin: 0; }
   .submenu__list a {
-    display: block;
-    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px 6px 6px;
     font-size: 14px;
     font-weight: 600;
     color: var(--ink-2);
@@ -313,11 +326,13 @@ const isCurrent = (href: string) =>
   }
   .submenu__list a:hover,
   .submenu__list a[aria-current='page'] { background: var(--cream); color: var(--kraft-deep); }
+  .submenu__thumb { flex: none; width: 44px; height: 44px; border-radius: 8px; overflow: hidden; background: var(--cream); border: 1px solid var(--line); }
+  .submenu__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
   .submenu__all { margin-top: 6px !important; padding: 8px 12px 4px; border-top: 1px solid var(--line); }
-  .submenu__all a { padding: 0; font-size: 14px; }
+  .submenu__all a { padding: 0; font-size: 14px; display: inline-flex; }
   .submenu__all a:hover { background: none; }
   /* Long lists (Cup Types has 13) flow into two columns. */
-  .nav__item--has-children:nth-child(2) .submenu { grid-template-columns: minmax(520px, 1fr) 220px; }
+  .nav__item--has-children:nth-child(2) .submenu { grid-template-columns: minmax(600px, 1fr) 220px; }
   .nav__item--has-children:nth-child(2) .submenu__list { columns: 2; column-gap: 4px; }
   .nav__item--has-children:nth-child(2) .submenu__all { column-span: all; }
 
@@ -382,9 +397,10 @@ const isCurrent = (href: string) =>
       margin-bottom: 8px;
       background: transparent;
     }
-    .submenu[data-open] { display: grid; }
+    .submenu[data-open], .nav__item--has-children:nth-child(2) .submenu[data-open] { display: grid; }
     .submenu__list, .nav__item--has-children:nth-child(2) .submenu__list { columns: 1; }
-    .submenu__list a { white-space: normal; padding: 9px 8px; }
+    .submenu__list a { white-space: normal; padding: 6px 8px 6px 4px; }
+    .submenu__thumb { width: 40px; height: 40px; }
     .submenu__feature { display: none; }
     .nav__mobile-contact {
       display: grid;

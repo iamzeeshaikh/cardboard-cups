@@ -1,6 +1,9 @@
 ---
 import { FOOTER, CONTACT, LOGO, SOCIAL, TOPBAR, CTA, WHATSAPP_HREF } from '../data/site';
 import SmartImage from './SmartImage.astro';
+
+/** Transparent PNG with a cream wordmark, made for the dark footer. */
+const LOGO_LIGHT = '/wp-content/uploads/2026/09/cardboard-cups-logo-light.png';
 ---
 
 <footer class="footer">
@@ -18,7 +21,7 @@ import SmartImage from './SmartImage.astro';
   <div class="container footer__grid">
     <div class="footer__brand">
       <a href="/" aria-label="Cardboard Cups — home" class="footer__logo">
-        <SmartImage src={LOGO.src} alt={LOGO.alt} sizes="170px" />
+        <SmartImage src={LOGO_LIGHT} alt={LOGO.alt} sizes="200px" />
       </a>
       <p>{FOOTER.tagline}</p>
       <ul class="footer__usps">
@@ -103,8 +106,8 @@ import SmartImage from './SmartImage.astro';
     gap: 40px;
     padding-block: clamp(44px, 5vw, 64px);
   }
-  .footer__logo { display: inline-block; padding: 10px 14px; background: var(--paper); border-radius: 10px; }
-  .footer__logo :global(img) { width: 150px; height: auto; display: block; }
+  .footer__logo { display: inline-block; }
+  .footer__logo :global(img) { width: 200px; height: auto; display: block; }
   .footer__brand p { margin: 20px 0 16px; font-size: var(--fs-small); max-width: 38ch; line-height: 1.65; }
   .footer__usps { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--gold); }
   .footer__usps li::before { content: '✓  '; }
