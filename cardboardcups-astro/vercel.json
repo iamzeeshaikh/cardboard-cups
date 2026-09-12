@@ -116,15 +116,5 @@
         }
       ]
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/detail/(.*)",
-      "destination": "/gone/"
-    },
-    {
-      "source": "/detail",
-      "destination": "/gone/"
-    }
   ]
 }

@@ -2,7 +2,7 @@
  * 410 Gone for the Japanese spam URLs (/detail/<id>) the hacked WordPress site
  * once served. Search Console still shows hundreds of them; a 404 is treated as
  * "maybe temporary" and re-crawled for months, a 410 drops them fastest.
- * Routed here by the vercel.json rewrite for /detail/(.*).
+ * Astro's own catch-all route, so it needs no platform rewrite.
  */
 import type { APIRoute } from 'astro';
 
