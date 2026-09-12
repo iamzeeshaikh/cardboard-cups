@@ -2,58 +2,74 @@
 import Base from '../layouts/Base.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { CONTACT } from '../data/site';
+import pages from '../data/content/pages-content.json';
+import { CONTACT, TOPBAR } from '../data/site';
 import { breadcrumbs, webPage } from '../lib/schema';
 
-const crumbs = [{ label: 'Home', href: '/' }, { label: 'Get Free Quote' }];
-// Product can be pre-selected from a product page link; rendered server-side is
-// not possible on a static page, so the value is applied by the inline script.
+const copy = pages.quote;
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Get a Free Quote' }];
 ---
 <Base
-  title="Get Free Quote - Cardboard Cups"
-  description="Request a free quote for custom printed cardboard cups, sleeves and baking cups. Tell us your size, quantity and print requirements and we reply within 24 hours."
+  title={copy.metaTitle}
+  description={copy.metaDescription}
   path="/get-free-quote/"
   ogType="article"
-  schema={[breadcrumbs(crumbs), webPage({ path: '/get-free-quote/', name: 'Get Free Quote - Cardboard Cups', description: 'Request a free quote for custom printed cardboard cups, sleeves and baking cups. Tell us your size, quantity and print requirements and we reply within 24 hours.' })]}
+  schema={[breadcrumbs(crumbs), webPage({ path: '/get-free-quote/', name: copy.metaTitle, description: copy.metaDescription })]}
 >
-  <Breadcrumbs items={crumbs} />
-
-  <section class="section">
+  <section class="page-hero">
+    <Breadcrumbs items={crumbs} />
     <div class="container quote">
       <div class="quote__intro">
-        <h1>Get Free Quote</h1>
-        <p>It’s simple, speedy and free to request a quote from us – just let us know what you’re looking for, and our experienced team will come back to you within 24 hours or less.</p>
-        <p>Share your cup type, size, quantity and any printing requirements, and attach artwork if you have it ready.</p>
-        <p>
-          Prefer to talk? Call <a href={CONTACT.phoneHref}>{CONTACT.phone}</a> or email
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+        <p class="eyebrow">Free quote</p>
+        <h1>{copy.headline}</h1>
+        <p class="quote__lead">{copy.intro}</p>
+
+        <ol class="quote__steps">
+          {copy.steps.map((s, i) => (
+            <li><span>{i + 1}</span><p>{s}</p></li>
+          ))}
+        </ol>
+
+        <ul class="quote__assure">
+          {TOPBAR.items.map((i) => <li>{i.label}</li>)}
+        </ul>
+
+        <p class="quote__alt">
+          Prefer to talk? Call <a href={CONTACT.phoneHref}>{CONTACT.phone}</a> or email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
         </p>
       </div>
       <div class="quote__form">
-        <QuoteForm id="quote" variant="full" heading="Request Custom Quote" />
+        <QuoteForm id="quote" variant="full" heading="Request a custom quote" />
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .quote { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 48px; align-items: start; }
-  @media (max-width: 900px) { .quote { grid-template-columns: minmax(0, 1fr); gap: 30px; } }
+  .page-hero { background: linear-gradient(180deg, var(--cream) 0%, var(--paper) 40%); }
+  .quote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 560px); gap: clamp(32px, 5vw, 72px); align-items: start; padding-block: clamp(28px, 4vw, 56px) clamp(48px, 6vw, 88px); }
+  .quote__lead { font-size: 18px; color: var(--ink-2); max-width: 54ch; }
+  .quote__steps { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .quote__steps li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; margin: 0; }
+  .quote__steps span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--kraft-tint); color: var(--kraft-deep); font-weight: 800; }
+  .quote__steps p { margin: 0; padding-top: 6px; font-weight: 600; color: var(--ink-2); }
+  .quote__assure { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 14px; font-weight: 700; color: var(--sage); }
+  .quote__assure li::before { content: '✓ '; }
+  .quote__alt { margin-top: 26px; font-size: 15px; color: var(--muted); }
+  .quote__alt a { color: var(--ink); font-weight: 700; }
+  @media (max-width: 900px) { .quote { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <script>
-  // Carry ?product= from a product page into the form, and surface a failed
-  // no-JavaScript submission if the browser came back with ?error=1.
   const params = new URLSearchParams(location.search);
   const product = params.get('product');
   if (product) {
     const field = document.querySelector<HTMLInputElement>('#quote-product');
     if (field) field.value = product.slice(0, 160);
   }
-  // Successful submissions land on /thank-you/; only failures return here.
   const status = document.querySelector<HTMLElement>('[data-quote-status]');
   if (status && params.has('error')) {
     status.dataset.state = 'error';
-    status.textContent = 'Sorry, your enquiry could not be sent. Please email info@cardboardcups.com.';
+    status.textContent = 'Sorry, your inquiry could not be sent. Please email info@cardboardcups.com.';
   }
 </script>

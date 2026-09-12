@@ -1,0 +1,143 @@
+{
+  "hero": {
+    "eyebrow": "Wholesale paper drinkware, made to order",
+    "headline": "Custom Printed Cardboard Cups for Cafés, Caterers and Brands",
+    "sub": "Plain and custom-printed cardboard cups for hot drinks, cold drinks, soup, snacks, and baking, supplied to businesses across the USA, UK, Canada, Australia, and the EU. Printed runs start at 100 units, quotes come back within 24 hours, and delivery inside the USA is free.",
+    "primaryCta": "Get a Free Quote",
+    "secondaryCta": "Browse the Range"
+  },
+  "trust": [
+    {
+      "value": "100",
+      "label": "unit minimum order"
+    },
+    {
+      "value": "24h",
+      "label": "quote turnaround"
+    },
+    {
+      "value": "Free",
+      "label": "delivery in the USA"
+    },
+    {
+      "value": "5",
+      "label": "countries served"
+    }
+  ],
+  "intro": {
+    "heading": "One supplier for every cup on the counter",
+    "body": [
+      "Cardboard Cups makes paperboard cups for the whole service line: espresso and coffee cups, tea cups and mugs, disposable cups for cold drinks, milkshake cups with straw-ready rims, soup and food cups, corrugated ripple-wall cups, and bake-in cups for muffins and cupcakes. Sleeves for hot cups complete the range. Every item uses food-grade board with a PE, PLA, or aqueous barrier, and every item can be printed.",
+      "We work with buyers who need consistency more than novelty: a coffee chain reordering the same 12 oz double-wall cup each month, a bakery running a seasonal cupcake print, a caterer stocking three sizes for events. You tell us the drink, the size, the wall build, and the artwork; we return a written quote within 24 hours and a proof before anything goes to press."
+    ]
+  },
+  "process": {
+    "heading": "How ordering works",
+    "steps": [
+      {
+        "title": "Send your requirements",
+        "body": "Use the quote form to tell us the cup type, sizes, quantity, wall construction, and whether you need plain or printed. Attach artwork if you have it, or just describe the look."
+      },
+      {
+        "title": "Receive a quote in 24 hours",
+        "body": "We reply with a written quote covering unit specification, lining, finish, and delivery. If a different size or board would serve you better, we say so and quote both."
+      },
+      {
+        "title": "Approve the artwork proof",
+        "body": "For printed cups we prepare a digital proof showing logo placement and color on the actual cup blank. Production only starts once you have signed the proof off."
+      },
+      {
+        "title": "Production and delivery",
+        "body": "Standard lead time is 2 to 4 weeks after artwork approval. Cups are packed in sleeves inside labeled cartons and delivered free within the USA, or shipped to the UK, Canada, Australia, and the EU."
+      }
+    ]
+  },
+  "printing": {
+    "heading": "Custom printed cardboard cups from 100 units",
+    "body": "Your logo, a single spot color, or full-color wrap artwork can go on any cup or sleeve in the range. White SBS board reproduces brand colors most accurately; kraft-look board suits a natural finish with a one- or two-color mark. Choose a matte or gloss surface, add spot UV to selected areas where the board allows, and print drink markers, allergen icons, or a holiday theme alongside the branding.",
+    "options": [
+      "Full-color wrap artwork",
+      "Single-color logo printing",
+      "Matte or gloss finish",
+      "Spot UV on selected areas",
+      "White SBS or kraft-look board",
+      "Seasonal and short-run designs"
+    ]
+  },
+  "industries": [
+    {
+      "title": "Coffee shops & cafés",
+      "body": "Branded hot cups in three or four sizes, matched lids, and sleeves for single-wall service on the pickup counter."
+    },
+    {
+      "title": "Bakeries & dessert brands",
+      "body": "Bake-in muffin and cupcake cups that go from oven to display, printed with a house pattern or seasonal theme."
+    },
+    {
+      "title": "Restaurants & delivery kitchens",
+      "body": "Soup cups, food cups, and lidded coffee cups built to survive delivery bags and short transit without softening."
+    },
+    {
+      "title": "Offices & corporate sites",
+      "body": "Plain or logo-printed cups for coffee stations and meeting rooms, supplied in bulk cartons on a repeat schedule."
+    },
+    {
+      "title": "Events & catering",
+      "body": "Mixed-size orders of hot, cold, and sample cups, with printed event branding available from 100 units per design."
+    },
+    {
+      "title": "Distributors & wholesalers",
+      "body": "Repeat supply of standard cup lines in one consistent specification, packed in labeled cartons for onward resale to your own accounts."
+    }
+  ],
+  "sustainability": {
+    "heading": "Paperboard first, plastic where it still has to be",
+    "body": "Every cup starts with paperboard, with FSC-certified board available on request. The barrier is the part that decides how a cup is disposed of: PE lining is the most common and is recyclable where facilities accept coated paper, aqueous coating uses less plastic, and PLA lining is a compostable option on selected products for industrial composting. We state the lining on every quote so you can match it to the waste streams your customers actually have.",
+    "points": [
+      "FSC-certified paperboard options on request",
+      "Aqueous coating for reduced plastic content",
+      "Compostable PLA lining on selected products",
+      "Lining stated on every quote for disposal planning"
+    ]
+  },
+  "faqs": [
+    {
+      "question": "What is the minimum order for custom printed cardboard cups?",
+      "answer": "<p>Custom printing starts at 100 units per design. That covers a single size in one artwork; if you want the same artwork across several sizes, send the split and we will confirm how the minimum applies to your run.</p>"
+    },
+    {
+      "question": "How long does a printed order take to arrive?",
+      "answer": "<p>Standard lead time is 2 to 4 weeks after you approve the artwork proof. Plain cups from the standard range move faster. Delivery inside the USA is free; international shipments to the UK, Canada, Australia, and the EU are quoted per order.</p>"
+    },
+    {
+      "question": "Which lining should I choose: PE, aqueous, or PLA?",
+      "answer": "<p>PE is the everyday barrier for hot and cold drinks. Aqueous coating reduces plastic content and suits buyers whose local recyclers accept coated paper. PLA is a compostable option on selected products for industrial composting facilities.</p>"
+    },
+    {
+      "question": "Are cardboard cups safe for hot coffee and tea?",
+      "answer": "<p>Yes. Every cup uses food-grade paperboard with an inner barrier rated for hot liquids during normal service time. For drinks carried in hand for longer, choose double wall or a corrugated ripple wrap so the outside stays cooler.</p>"
+    },
+    {
+      "question": "Do the cups come with lids?",
+      "answer": "<p>Lids are sold separately. They are matched by rim diameter rather than by cup name, so tell us which sizes need sip-through, strawless, or dome lids and we will pair them on the same quote as the cups.</p>"
+    },
+    {
+      "question": "Can I see a proof before the cups are printed?",
+      "answer": "<p>Yes. Every printed order gets a digital proof showing artwork placement and color on the actual cup blank, and production does not start until you have approved it. Changes at proof stage are part of the process.</p>"
+    },
+    {
+      "question": "Do you ship outside the United States?",
+      "answer": "<p>Yes. We ship to the United Kingdom, Canada, Australia, and the European Union as well as across the USA. Free delivery applies within the USA; other destinations are quoted with the order.</p>"
+    },
+    {
+      "question": "What do you need from me to prepare a quote?",
+      "answer": "<p>The cup type, the sizes you use, the quantity, whether you want single, double, or ripple wall, and plain or printed. Artwork can come later; a description of the design is enough for a first quote, which we return within 24 hours.</p>"
+    }
+  ],
+  "cta": {
+    "heading": "Ready to specify your cups?",
+    "body": "Send us the cup type, sizes, quantity, and artwork, and you will have a written quote within 24 hours. Printed runs start at 100 units with free delivery across the USA."
+  },
+  "metaTitle": "Cardboard Cups | Custom Printed Cups Wholesale USA",
+  "metaDescription": "Cardboard cups for hot drinks, soup, and baking, plain or printed from 100 units. Free US delivery, 24-hour quotes; ships to the UK, Canada, AU, and EU."
+}

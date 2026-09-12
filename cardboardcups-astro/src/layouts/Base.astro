@@ -40,19 +40,13 @@ const graphs = [organization(), website(), ...(schema ?? [])];
       noindex={noindex}
       schema={graphs}
     />
-    {/* Favicons rendered down from the 512px master; the master itself was
-        being fetched at High priority and cost 40KB ahead of the hero. */}
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/wp-content/uploads/2026/01/Favicon.png" />
-    <meta name="theme-color" content="#ECAE85" />
-    <link
-      rel="preload"
-      href="/fonts/nunito-sans-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <meta name="theme-color" content="#2a201b" />
+    {/* Both faces are used above the fold on every page (heading + nav). */}
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
   <body>
@@ -64,9 +58,29 @@ const graphs = [organization(), website(), ...(schema ?? [])];
     <Footer />
     {/* ZeeOps live chat, deferred to the first interaction (or 6s after load)
         so its 23KB and its site-config request never compete with the page's
-        own LCP. See public/chat-loader.js. Conversations land in the dashboard
-        at chat.zeeops.dev under the `cardboardcups` site. */}
+        own LCP. See public/chat-loader.js. */}
     <script src="/chat-loader.js" defer></script>
-      <WhatsAppButton />
+    <WhatsAppButton />
+    <script>
+      // Progressive reveal for sections marked .reveal; no-ops when the user
+      // prefers reduced motion (the CSS never hides them in that case).
+      const items = document.querySelectorAll('.reveal');
+      if (items.length && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+        );
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
   </body>
 </html>

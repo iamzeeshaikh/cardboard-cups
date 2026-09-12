@@ -15,8 +15,9 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Terms Conditions' }];
   schema={[breadcrumbs(crumbs), webPage({ path: '/terms-conditions/', name: 'Terms Conditions - Cardboard Cups', description: 'The terms and conditions covering website use, quotations, custom orders, shipping, returns and liability when ordering from Cardboard Cups.' })]}
 >
   <Breadcrumbs items={crumbs} />
-  <article class="section">
+  <article class="section policy">
     <div class="container narrow">
+      <p class="eyebrow">Legal</p>
       <h1>{page.h1}</h1>
       <div class="prose" set:html={page.body} />
     </div>
@@ -24,5 +25,7 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Terms Conditions' }];
 </Base>
 
 <style>
-  .narrow { max-width: 860px; }
+  .policy { background: linear-gradient(180deg, var(--cream) 0, var(--paper) 240px); }
+  .narrow { max-width: 820px; }
+  .narrow h1 { margin-bottom: 28px; }
 </style>

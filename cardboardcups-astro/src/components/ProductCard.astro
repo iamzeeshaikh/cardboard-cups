@@ -1,34 +1,70 @@
 ---
 import SmartImage from './SmartImage.astro';
 interface Props {
-  href: string; name: string; image?: { src: string; alt: string } | null;
-  headingLevel?: 2 | 3; loading?: 'lazy' | 'eager';
+  href: string;
+  name: string;
+  image?: { src: string; alt: string } | null;
+  blurb?: string;
+  chips?: string[];
+  headingLevel?: 2 | 3;
+  loading?: 'lazy' | 'eager';
 }
-const { href, name, image, headingLevel = 2, loading = 'lazy' } = Astro.props;
+const { href, name, image, blurb, chips = [], headingLevel = 2, loading = 'lazy' } = Astro.props;
 const H = `h${headingLevel}` as 'h2' | 'h3';
 ---
-<article class="card">
-  <a class="card__link" href={href}>
-    <span class="card__media">
+<article class="pcard">
+  <a class="pcard__link" href={href}>
+    <span class="pcard__media">
       {image
-        ? <SmartImage src={image.src} alt={image.alt} sizes="(max-width:640px) 90vw, (max-width:1024px) 45vw, 260px" ratio="1/1" loading={loading} />
-        : <span class="card__placeholder" aria-hidden="true"></span>}
+        ? <SmartImage src={image.src} alt={image.alt} sizes="(max-width:600px) 92vw, (max-width:1024px) 45vw, 300px" ratio="1/1" loading={loading} />
+        : <span class="pcard__placeholder" aria-hidden="true"></span>}
+      <span class="pcard__badge">Custom printed</span>
     </span>
-    <H class="card__title">{name}</H>
+    <span class="pcard__body">
+      <H class="pcard__title">{name}</H>
+      {blurb && <span class="pcard__blurb">{blurb}</span>}
+      {chips.length > 0 && (
+        <span class="pcard__chips">{chips.map((c) => <span class="pcard__chip">{c}</span>)}</span>
+      )}
+      <span class="pcard__cta">Get a quote <span aria-hidden="true">→</span></span>
+    </span>
   </a>
 </article>
 
 <style>
-  .card { background: var(--card-bg); border: 1px solid var(--card-line); border-radius: 4px; height: 100%; }
-  .card__link { display: flex; flex-direction: column; height: 100%; padding: 14px 14px 6px; text-decoration: none; color: inherit; }
-  .card__media { display: block; background: var(--white); border-radius: 3px; overflow: hidden; }
-  .card__media :global(img) { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; display: block; transition: transform .3s ease; }
-  .card__link:hover .card__media :global(img) { transform: scale(1.04); }
-  .card__placeholder { display: block; aspect-ratio: 1/1; background: var(--card-bg); }
-  .card__title {
-    margin: 16px 0 12px; font-size: var(--fs-small); font-weight: 400;
-    color: var(--body); text-align: center; line-height: 1.45;
+  .pcard {
+    height: 100%;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s;
   }
-  .card__link:hover .card__title { color: var(--peach-text); }
-  @media (prefers-reduced-motion: reduce) { .card__media :global(img) { transition: none; } }
+  .pcard:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--line-2); }
+  .pcard__link { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
+  .pcard__media { position: relative; display: block; background: var(--cream); overflow: hidden; }
+  .pcard__media :global(img) { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; display: block; transition: transform 0.6s var(--ease); }
+  .pcard:hover .pcard__media :global(img) { transform: scale(1.05); }
+  .pcard__placeholder { display: block; aspect-ratio: 1/1; background: var(--cream); }
+  .pcard__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+    background: rgb(255 253 249 / 92%);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--kraft-deep);
+  }
+  .pcard__body { display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 20px; flex: 1; }
+  .pcard__title { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+  .pcard__blurb { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .pcard__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .pcard__chip { padding: 4px 9px; border-radius: var(--radius-pill); background: var(--cream); font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .pcard__cta { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 800; color: var(--kraft-deep); }
+  .pcard__cta span { display: inline-block; transition: transform 0.2s var(--ease); }
+  .pcard:hover .pcard__cta span { transform: translateX(4px); }
 </style>

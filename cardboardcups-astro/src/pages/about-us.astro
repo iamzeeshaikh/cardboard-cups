@@ -3,72 +3,81 @@ import Base from '../layouts/Base.astro';
 import SmartImage from '../components/SmartImage.astro';
 import CtaSection from '../components/CtaSection.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { PRINTING, SHIPPING } from '../data/home';
+import pages from '../data/content/pages-content.json';
+import home from '../data/content/home-content.json';
+import categories from '../data/categories.json';
+import { CTA } from '../data/site';
 import { breadcrumbs, webPage } from '../lib/schema';
 
+const copy = pages.about;
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'About Us' }];
+const IMAGES = [
+  '/wp-content/uploads/2025/12/Tea-Serving-Cups.jpg',
+  '/wp-content/uploads/2025/12/Custom-Sleeve-Design.jpg',
+  '/wp-content/uploads/2025/12/Wholesale-Baking-Cups.jpg',
+];
 ---
 <Base
-  title="About Us - Cardboard Cups"
-  description="Cardboard Cups supplies durable, sustainable cardboard cups to cafés, food brands, offices, events and distributors across the USA, UK, Canada, Australia and Europe."
+  title={copy.metaTitle}
+  description={copy.metaDescription}
   path="/about-us/"
-  ogImage="/wp-content/uploads/2025/12/Tea-Serving-Cups.jpg"
+  ogImage={IMAGES[0]}
   ogType="article"
-  schema={[breadcrumbs(crumbs), webPage({ path: '/about-us/', name: 'About Us - Cardboard Cups', description: 'Cardboard Cups supplies durable, sustainable cardboard cups to cafés, food brands, offices, events and distributors across the USA, UK, Canada, Australia and Europe.', type: 'AboutPage' })]}
+  schema={[breadcrumbs(crumbs), webPage({ path: '/about-us/', name: copy.metaTitle, description: copy.metaDescription, type: 'AboutPage' })]}
 >
-  <Breadcrumbs items={crumbs} />
-
-  <section class="section">
-    <div class="container split">
+  <section class="page-hero">
+    <Breadcrumbs items={crumbs} />
+    <div class="container page-hero__inner">
       <div>
-        <h1>About Us</h1>
-        <p>Serve hot and cold drinks responsibly with high-quality cardboard cups made for cafés, food brands, offices, events, and distributors across the <strong>USA, UK, Canada, Australia, and Europe</strong>.</p>
-        <p>Our cups combine durability, sustainability, and clean design — suitable for everyday service and large-scale commercial use.</p>
-        <a class="btn btn--primary" href="/contact-us/">Contact Us</a>
+        <p class="eyebrow">About Cardboard Cups</p>
+        <h1>{copy.headline}</h1>
+        <p class="page-hero__lead">{copy.intro}</p>
       </div>
-      <SmartImage
-        src="/wp-content/uploads/2025/12/Tea-Serving-Cups.jpg"
-        alt="Stack of branded kraft cardboard cups on a light surface"
-        sizes="(max-width: 900px) 92vw, 520px"
-        loading="eager"
-        fetchpriority="high"
-        class="split__media"
-      />
+      <ul class="page-hero__trust">
+        {home.trust.map((t) => <li><strong>{t.value}</strong><span>{t.label}</span></li>)}
+      </ul>
     </div>
   </section>
 
-  <section class="section section--tint">
-    <div class="container split split--reverse">
-      <div>
-        <h2>{PRINTING.h2}</h2>
-        <p>{PRINTING.lead}</p>
-        <p><strong>{PRINTING.listTitle}</strong></p>
-        <ul>{PRINTING.list.map((i) => <li>{i}</li>)}</ul>
-        <p>{PRINTING.closing}</p>
-        <a class="btn btn--primary" href={PRINTING.cta.href}>{PRINTING.cta.label}</a>
+  {copy.sections.map((s, i) => (
+    <section class={`section${i % 2 ? ' section--cream' : ''}`}>
+      <div class={`container split${i % 2 ? ' split--reverse' : ''}`}>
+        <div class="reveal">
+          <h2>{s.heading}</h2>
+          {s.body.map((p) => <p class="lead-p">{p}</p>)}
+          {i === copy.sections.length - 1 && <a class="btn btn--primary" href={CTA.quote.href}>{CTA.quote.label}</a>}
+        </div>
+        <div class="reveal">
+          <SmartImage src={IMAGES[i % IMAGES.length]} alt="" sizes="(max-width: 900px) 92vw, 560px" ratio="4/3" class="split__media" loading={i === 0 ? 'eager' : 'lazy'} />
+        </div>
       </div>
-      <SmartImage
-        src={PRINTING.image}
-        alt={PRINTING.imageAlt}
-        sizes="(max-width: 900px) 92vw, 520px"
-        class="split__media"
-      />
+    </section>
+  ))}
+
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow eyebrow--center">What we stand by</p>
+        <h2>How we work with every buyer</h2>
+      </div>
+      <ul class="values">
+        {copy.values.map((v) => (
+          <li class="value reveal"><h3>{v.title}</h3><p>{v.body}</p></li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container split">
-      <SmartImage
-        src="/wp-content/uploads/2025/12/restaurant-shake-cups.jpg"
-        alt="Cardboard milkshake cups prepared for restaurant service"
-        sizes="(max-width: 900px) 92vw, 520px"
-        class="split__media"
-      />
-      <div>
-        <h2>{SHIPPING.h2}</h2>
-        <p>{SHIPPING.lead}</p>
-        <ul>{SHIPPING.list.map((i) => <li>{i}</li>)}</ul>
-        {SHIPPING.closing.map((p) => <p>{p}</p>)}
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">What we supply</p><h2>Three ranges, made to order</h2></div>
+      <div class="grid grid--3">
+        {categories.map((c) => (
+          <a class="rangecard" href={c.url}>
+            {c.cardImage && <SmartImage src={c.cardImage.src} alt={c.cardImage.alt} sizes="(max-width: 600px) 92vw, 400px" ratio="4/3" />}
+            <span><strong>{c.name}</strong><small>{c.products.length} products</small></span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -77,11 +86,27 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'About Us' }];
 </Base>
 
 <style>
-  .section--tint { background: #fafafa; }
-  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 46px; }
-  .split__media :global(img) { width: 100%; height: auto; border-radius: 4px; display: block; }
-  @media (max-width: 900px) {
-    .split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .split--reverse > :first-child { order: 2; }
-  }
+  .lead-p { font-size: 17px; }
+  .page-hero { background: linear-gradient(180deg, var(--cream) 0%, var(--paper) 100%); }
+  .page-hero__inner { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); align-items: end; gap: 40px; padding-block: clamp(32px, 5vw, 64px) clamp(36px, 5vw, 64px); }
+  .page-hero__lead { font-size: 18px; color: var(--ink-2); max-width: 58ch; }
+  .page-hero__trust { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .page-hero__trust li { display: grid; gap: 2px; margin: 0; padding: 16px 18px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+  .page-hero__trust strong { font-family: var(--font-display); font-size: 26px; font-weight: 500; color: var(--ink); line-height: 1; }
+  .page-hero__trust span { font-size: 13px; color: var(--muted); font-weight: 600; }
+  @media (max-width: 900px) { .page-hero__inner { grid-template-columns: minmax(0, 1fr); } }
+
+  .values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+  .value { margin: 0; padding: 26px 24px; background: rgb(255 255 255 / 5%); border: 1px solid rgb(255 255 255 / 10%); border-radius: var(--radius); }
+  .value h3 { font-size: 20px; margin-bottom: 8px; }
+  .value p { margin: 0; font-size: 15px; color: #cbbfb3; }
+  @media (max-width: 1024px) { .values { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .values { grid-template-columns: minmax(0, 1fr); } }
+
+  .rangecard { display: block; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); text-decoration: none; color: var(--ink); transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
+  .rangecard:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .rangecard :global(img) { width: 100%; height: auto; display: block; object-fit: cover; }
+  .rangecard > span { display: grid; padding: 16px 18px; }
+  .rangecard strong { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+  .rangecard small { font-size: 13px; color: var(--muted); font-weight: 600; }
 </style>

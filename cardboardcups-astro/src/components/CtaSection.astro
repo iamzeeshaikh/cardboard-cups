@@ -1,34 +1,49 @@
 ---
-import { CTA } from '../data/site';
+import { CTA, CONTACT } from '../data/site';
+interface Props { heading?: string; body?: string }
+const {
+  heading = 'Order cardboard cups with confidence',
+  body = 'Send us the cup type, size, quantity and print requirement. A written quote with material, lining and finishing options comes back within one business day.',
+} = Astro.props;
 ---
 <section class="cta">
-  <div class="container">
-    <h2>Order Cardboard Cups with Confidence</h2>
-    <p>Choose cardboard cups that support your business operations, brand identity, and sustainability goals.</p>
+  <div class="container cta__inner">
+    <div class="cta__copy">
+      <p class="eyebrow">Free quote · No obligation</p>
+      <h2>{heading}</h2>
+      <p>{body}</p>
+    </div>
     <div class="cta__actions">
-      <a class="btn btn--primary" href={CTA.quote.href}>Get Free Quote</a>
-      <a class="btn btn--onDark" href="/contact-us/">Contact Sales</a>
+      <a class="btn btn--primary btn--lg" href={CTA.quote.href}>{CTA.quote.label}</a>
+      <a class="btn btn--onDark btn--lg" href={CONTACT.phoneHref}>Call {CONTACT.phone}</a>
     </div>
   </div>
 </section>
 
 <style>
   .cta {
-    position: relative; padding-block: 76px; text-align: center; color: var(--white);
-    background-color: #2f2b28;
-    /* WebP renditions rather than the 277KB JPG master: this band sits behind
-       a 55% scrim, so 12KB on phones and 19KB above that is indistinguishable. */
-    background-image: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
-      url('/wp-content/uploads/2025/12/double-layer-coffee-cup-640w.webp');
-    background-size: cover; background-position: center;
+    position: relative;
+    padding-block: clamp(56px, 7vw, 96px);
+    color: #e9dfd4;
+    background-color: var(--espresso);
+    background-image:
+      radial-gradient(60% 80% at 100% 0%, rgb(217 178 106 / 18%), transparent 60%),
+      radial-gradient(50% 70% at 0% 100%, rgb(194 112 58 / 22%), transparent 60%);
+    overflow: hidden;
   }
-  @media (min-width: 768px) {
-    .cta {
-      background-image: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
-        url('/wp-content/uploads/2025/12/double-layer-coffee-cup-960w.webp');
-    }
+  .cta__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) auto;
+    align-items: center;
+    gap: 40px;
   }
   .cta h2 { color: var(--white); margin-bottom: 12px; }
-  .cta p { max-width: 60ch; margin-inline: auto; }
-  .cta__actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 26px; }
+  .cta .eyebrow { color: var(--gold); }
+  .cta .eyebrow::before { background: var(--gold); }
+  .cta__copy p:last-child { max-width: 58ch; font-size: 17px; }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 900px) {
+    .cta__inner { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  }
+  @media (max-width: 600px) { .cta__actions .btn { width: 100%; } }
 </style>

@@ -13,6 +13,7 @@ const DIST = path.join(ROOT, 'dist', 'client');
 const SITE = 'https://cardboardcups.com';
 
 const { INDEXABLE, REDIRECTS, NOINDEX_PAGES } = await import('../src/lib/routes.ts');
+const { PRICE_FROM } = await import('../src/data/site.ts');
 const products = JSON.parse(await readFile(path.join(ROOT, 'src/data/products.json'), 'utf8'));
 const categories = JSON.parse(await readFile(path.join(ROOT, 'src/data/categories.json'), 'utf8'));
 
@@ -209,11 +210,13 @@ for (const [url, { html }] of pages) {
     for (const n of nodes) {
       types.push(n['@type']);
       const text = JSON.stringify(n);
-      for (const banned of ['aggregateRating', '"review"', 'ratingValue', 'reviewCount', 'priceValidUntil']) {
+      for (const banned of ['aggregateRating', '"review"', 'ratingValue', 'reviewCount']) {
         if (text.includes(banned)) schemaProblems.push(`${url} schema contains ${banned}`);
       }
-      if (n['@type'] === 'Product' && n.offers?.price !== undefined) {
-        schemaProblems.push(`${url} Product offer claims a price`);
+      // The Offer carries the site-wide "Starting from" price rendered on every
+      // product page (src/data/site.ts PRICE_FROM); anything else is invented.
+      if (n['@type'] === 'Product' && n.offers?.price !== undefined && n.offers.price !== PRICE_FROM.value) {
+        schemaProblems.push(`${url} Product offer price ${n.offers.price} != visible ${PRICE_FROM.value}`);
       }
     }
   }
@@ -230,7 +233,7 @@ for (const [url, { html }] of pages) {
     if (absent.length) faqMismatch.push(`${url}: ${absent.length} FAQ question(s) not visible`);
   }
 }
-check('all JSON-LD parses and invents no ratings, reviews or prices', schemaProblems.length === 0, schemaProblems);
+check('all JSON-LD parses, invents no ratings or reviews, and prices match the visible figure', schemaProblems.length === 0, schemaProblems);
 check('FAQ schema matches the visible FAQs', faqMismatch.length === 0, faqMismatch);
 
 check('every product page carries Product schema',

@@ -3,21 +3,21 @@ import Base from '../layouts/Base.astro';
 import { CONTACT } from '../data/site';
 import categories from '../data/categories.json';
 
-// Confirmation page reached only after the server accepts an enquiry.
+// Confirmation page reached only after the server accepts an inquiry.
 // noindex and kept out of the sitemap: it is a utility page, not content.
 ---
 
 <Base
   title="Thank you - Cardboard Cups"
-  description="Your enquiry has been received. Our team replies with a custom quote within one business day."
+  description="Your inquiry has been received. Our team replies with a custom quote within one business day."
   path="/thank-you/"
   noindex
 >
-  <section class="section ty">
+  <section class="section ty page-hero">
     <div class="container ty__inner">
       <span class="ty__tick" aria-hidden="true">✓</span>
 
-      <h1>Thank you — your enquiry is on its way</h1>
+      <h1>Thank you — your inquiry is on its way</h1>
 
       <p class="ty__lead" data-ty-product>
         Our team will review your requirements and come back to you with a custom
@@ -55,6 +55,7 @@ import categories from '../data/categories.json';
 </Base>
 
 <style>
+  .page-hero { background: linear-gradient(180deg, var(--cream) 0%, var(--paper) 50%); }
   .ty__inner { max-width: 720px; text-align: center; }
   .ty__tick {
     display: grid;
@@ -62,7 +63,7 @@ import categories from '../data/categories.json';
     width: 64px;
     height: 64px;
     margin: 0 auto 24px;
-    background: var(--mint);
+    background: var(--sage-tint); color: var(--sage);
     color: var(--ink);
     border-radius: 50%;
     font-size: 30px;
@@ -81,7 +82,7 @@ import categories from '../data/categories.json';
     display: flex; flex-wrap: wrap; gap: 10px 22px;
     justify-content: center; padding: 0; list-style: none;
   }
-  .ty__cats a { color: var(--peach-text); font-weight: 600; }
+  .ty__cats a { color: var(--kraft-deep); font-weight: 700; }
 
   @media (max-width: 640px) { .ty__lead { font-size: 17px; } }
 </style>

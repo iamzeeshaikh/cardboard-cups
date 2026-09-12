@@ -5,61 +5,79 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CtaSection from '../components/CtaSection.astro';
 import products from '../data/products.json';
 import categories from '../data/categories.json';
+import factsData from '../data/content/products-facts.json';
+import pages from '../data/content/pages-content.json';
+import { CTA } from '../data/site';
 import { breadcrumbs, collectionPage } from '../lib/schema';
 
-const crumbs = [{ label: 'Home', href: '/' }, { label: 'Shop' }];
+type Facts = Record<string, { facts: { label: string; value: string }[]; highlights: string[] }>;
+const F = factsData as Facts;
+const copy = pages.shop;
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'All Products' }];
 const byCategory = categories.map((c) => ({
   category: c,
-  items: products
-    .filter((p) => p.category === c.slug)
-    .sort((a, b) => a.name.localeCompare(b.name)),
+  items: c.products.map((s) => products.find((p) => p.slug === s)!).filter(Boolean),
 }));
+const chipsFor = (slug: string) =>
+  (F[slug]?.facts ?? []).filter((f) => ['Sizes', 'Wall', 'Fit', 'Oven safe'].includes(f.label)).slice(0, 2).map((f) => f.value);
 ---
 <Base
-  title="Shop - Cardboard Cups"
-  description="Browse the full Cardboard Cups range — cup types, cup sleeves and baking cups. Custom printing, bulk quantities and free quotes on every product."
+  title={copy.metaTitle}
+  description={copy.metaDescription}
   path="/shop/"
   ogImage={products[0]?.images[0]?.src}
   schema={[
     breadcrumbs(crumbs),
-    collectionPage({
-      name: 'Shop',
-      url: '/shop/',
-      description: 'Browse the full Cardboard Cups range — cup types, cup sleeves and baking cups.',
-      items: products.map((p) => ({ name: p.name, url: p.url })),
-    }),
+    collectionPage({ name: 'All Products', url: '/shop/', description: copy.metaDescription, items: products.map((p) => ({ name: p.name, url: p.url })) }),
   ]}
 >
-  <Breadcrumbs items={crumbs} />
-
-  <section class="section">
-    <div class="container">
-      <h1>Shop</h1>
-      <p class="shop__lead">
-        Every cup, sleeve and baking cup we supply, grouped by category. Pricing depends on size,
-        quantity, material, printing and finishing — request a free quote for your specification.
-      </p>
-
-      {byCategory.map(({ category, items }) => (
-        <div class="shop__group">
-          <h2><a href={category.url}>{category.name}</a></h2>
-          <div class="grid grid--4">
-            {items.map((p) => (
-              <ProductCard href={p.url} name={p.name} image={p.images[0]} headingLevel={3} />
-            ))}
-          </div>
-        </div>
-      ))}
+  <section class="shop-hero">
+    <Breadcrumbs items={crumbs} />
+    <div class="container shop-hero__inner">
+      <div>
+        <p class="eyebrow">{products.length} products · 3 ranges</p>
+        <h1>{copy.headline}</h1>
+        <p class="shop-hero__lead">{copy.intro}</p>
+      </div>
+      <nav class="shop-hero__jump" aria-label="Product ranges">
+        {categories.map((c) => <a href={`#${c.slug}`}>{c.name} <span>{c.products.length}</span></a>)}
+      </nav>
     </div>
   </section>
+
+  {byCategory.map(({ category, items }, gi) => (
+    <section id={category.slug} class={`section section--tight${gi % 2 ? ' section--cream' : ''}`}>
+      <div class="container">
+        <div class="shop__head">
+          <div class="section-head">
+            <p class="eyebrow">{items.length} products</p>
+            <h2>{category.name}</h2>
+          </div>
+          <a class="link-arrow" href={category.url}>About {category.name.toLowerCase()}</a>
+        </div>
+        <div class="grid grid--4">
+          {items.map((p, i) => (
+            <ProductCard href={p.url} name={p.name} image={p.images[0]} blurb={F[p.slug]?.highlights?.[0]} chips={chipsFor(p.slug)} headingLevel={3} loading={gi === 0 && i < 4 ? 'eager' : 'lazy'} />
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
 
   <CtaSection />
 </Base>
 
 <style>
-  .shop__lead { max-width: 68ch; }
-  .shop__group { margin-top: 44px; }
-  .shop__group h2 { margin-bottom: 20px; }
-  .shop__group h2 a { text-decoration: none; }
-  .shop__group h2 a:hover { color: var(--peach-text); }
+  .shop-hero { background: linear-gradient(180deg, var(--cream) 0%, var(--paper) 100%); }
+  .shop-hero__inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: end; gap: 32px; padding-block: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 48px); }
+  .shop-hero__lead { font-size: 17px; color: var(--ink-2); max-width: 60ch; }
+  .shop-hero__jump { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+  .shop-hero__jump a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--radius-pill); background: var(--white); border: 1px solid var(--line); font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none; }
+  .shop-hero__jump a:hover { border-color: var(--kraft); color: var(--kraft-deep); }
+  .shop-hero__jump span { padding: 2px 8px; border-radius: var(--radius-pill); background: var(--cream); font-size: 12px; color: var(--muted); }
+  .shop__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .shop__head .link-arrow { margin-bottom: clamp(30px, 4vw, 52px); }
+  @media (max-width: 900px) { .shop-hero__inner { grid-template-columns: minmax(0, 1fr); } .shop-hero__jump { justify-content: flex-start; } }
+  @media (max-width: 600px) { .shop__head { flex-direction: column; align-items: flex-start; } .shop__head .link-arrow { margin: -14px 0 24px; } }
 </style>

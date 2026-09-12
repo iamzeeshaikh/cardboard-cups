@@ -1,8 +1,8 @@
 ---
-interface Props { items: { label: string; href?: string }[]; }
-const { items } = Astro.props;
+interface Props { items: { label: string; href?: string }[]; tone?: 'light' | 'dark' }
+const { items, tone = 'light' } = Astro.props;
 ---
-<nav class="crumbs" aria-label="Breadcrumb">
+<nav class={`crumbs crumbs--${tone}`} aria-label="Breadcrumb">
   <div class="container">
     <ol>
       {items.map((it, i) => (
@@ -17,15 +17,17 @@ const { items } = Astro.props;
 </nav>
 
 <style>
-  .crumbs { background: var(--card-bg); font-size: var(--fs-small); }
+  .crumbs { font-size: 13px; font-weight: 600; }
   .crumbs ol {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    margin: 0; padding: 13px 0; list-style: none;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin: 0; padding: 14px 0 0; list-style: none;
   }
-  .crumbs li { display: flex; align-items: center; gap: 6px; margin: 0; }
-  .crumbs li + li::before { content: '/'; color: var(--muted); }
-  .crumbs a { color: var(--ink); font-weight: 600; text-decoration: none; }
-  .crumbs a:hover { text-decoration: underline; }
-  /* Peach on the #F3F3F3 bar fails AA; muted grey reads at 4.6:1. */
-  .crumbs [aria-current='page'] { color: var(--muted); }
+  .crumbs li { display: flex; align-items: center; gap: 8px; margin: 0; }
+  .crumbs li + li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--line-2); }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--kraft-deep); }
+  .crumbs [aria-current='page'] { color: var(--ink); }
+  .crumbs--dark a { color: #b7a99b; }
+  .crumbs--dark [aria-current='page'] { color: var(--white); }
+  .crumbs--dark li + li::before { background: #6b5c50; }
 </style>

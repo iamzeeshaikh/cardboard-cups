@@ -3,8 +3,10 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SmartImage from '../../components/SmartImage.astro';
 import CtaSection from '../../components/CtaSection.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
 import { breadcrumbs, blogPosting } from '../../lib/schema';
 import { BLOG_POSTS } from '../../lib/blog';
+import { CTA } from '../../data/site';
 
 export function getStaticPaths() {
   return BLOG_POSTS.map((post) => ({ params: { slug: post.slug }, props: { post } }));
@@ -12,19 +14,10 @@ export function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = post;
+const others = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
-const crumbs = [
-  { label: 'Home', href: '/' },
-  { label: 'Blog', href: '/blog/' },
-  { label: post.title },
-];
-
-const published = new Date(post.date + 'T12:00:00Z').toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-  timeZone: 'UTC',
-});
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: post.title }];
+const published = new Date(post.date + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 <Base
   title={post.metaTitle}
@@ -33,32 +26,43 @@ const published = new Date(post.date + 'T12:00:00Z').toLocaleDateString('en-US',
   ogImage={post.image}
   ogType="article"
   schema={[
-    blogPosting({
-      title: post.title,
-      description: post.metaDescription,
-      url: post.url,
-      image: post.image,
-      date: post.date,
-    }),
+    blogPosting({ title: post.title, description: post.metaDescription, url: post.url, image: post.image, date: post.date }),
     breadcrumbs(crumbs),
   ]}
 >
-  <Breadcrumbs items={crumbs} />
+  <section class="page-hero">
+    <Breadcrumbs items={crumbs} />
+    <div class="container post-head">
+      <p class="eyebrow">Guide · {published}</p>
+      <p class="post-head__title" role="presentation">{post.title}</p>
+      <p class="post-head__lead">{post.metaDescription}</p>
+    </div>
+  </section>
 
-  <article class="section">
+  <article class="section section--tight">
     <div class="container post">
-      <p class="post__date">Published {published}</p>
-      <SmartImage
-        src={post.image}
-        alt={post.imageAlt}
-        sizes="(max-width: 900px) 92vw, 820px"
-        loading="eager"
-        fetchpriority="high"
-        class="post__hero"
-      />
-      <div class="post__body">
-        <Content />
+      <div class="post__main">
+        <SmartImage src={post.image} alt={post.imageAlt} sizes="(max-width: 900px) 92vw, 800px" loading="eager" fetchpriority="high" ratio="16/9" class="post__hero" />
+        <div class="post__body prose">
+          <Content />
+        </div>
+        <div class="post__author">
+          <span class="post__author-k">Written by</span>
+          <strong>The Cardboard Cups team</strong>
+          <span>Packaging specialists supplying plain and custom-printed cups to food businesses across the USA, UK, Canada, Australia and the EU.</span>
+        </div>
       </div>
+      <aside class="post__side">
+        <div class="post__sticky">
+          <QuoteForm id="post" heading="Get a free quote" />
+          {others.length > 0 && (
+            <div class="post__more">
+              <h2>More guides</h2>
+              <ul>{others.map((o) => <li><a href={o.url}>{o.title}</a></li>)}</ul>
+            </div>
+          )}
+        </div>
+      </aside>
     </div>
   </article>
 
@@ -66,50 +70,28 @@ const published = new Date(post.date + 'T12:00:00Z').toLocaleDateString('en-US',
 </Base>
 
 <style>
-  .post {
-    max-width: 860px;
-  }
-  .post__date {
-    font-size: 0.85rem;
-    color: #8a7563;
-    margin: 0 0 1rem;
-  }
-  .post :global(.post__hero img) {
-    width: 100%;
-    height: auto;
-    border-radius: 12px;
-  }
-  .post__body {
-    margin-top: 1.75rem;
-  }
-  .post__body :global(h1) {
-    font-size: 1.9rem;
-    line-height: 1.25;
-    margin: 0 0 1rem;
-  }
-  .post__body :global(h2) {
-    font-size: 1.35rem;
-    margin: 2rem 0 0.75rem;
-  }
-  .post__body :global(h3) {
-    font-size: 1.1rem;
-    margin: 1.5rem 0 0.5rem;
-  }
-  .post__body :global(p) {
-    margin: 0 0 1rem;
-    line-height: 1.7;
-  }
-  .post__body :global(ul),
-  .post__body :global(ol) {
-    margin: 0 0 1rem;
-    padding-left: 1.4rem;
-  }
-  .post__body :global(li) {
-    margin-bottom: 0.4rem;
-    line-height: 1.6;
-  }
-  .post__body :global(a) {
-    color: #b0703c;
-    text-decoration: underline;
-  }
+  .page-hero { background: linear-gradient(180deg, var(--cream) 0%, var(--paper) 100%); }
+  .post-head { max-width: 860px; padding-block: clamp(24px, 4vw, 48px) clamp(24px, 4vw, 40px); }
+  /* The markdown body supplies the page's single <h1>; this mirrors it as the visual title. */
+  .post-head__title { margin: 0 0 14px; font-family: var(--font-display); font-size: var(--fs-h1); line-height: var(--lh-tight); color: var(--ink); letter-spacing: -0.012em; text-wrap: balance; }
+  .post-head__lead { font-size: 18px; color: var(--ink-2); max-width: 60ch; }
+
+  .post { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .post__hero :global(img), .post__hero { width: 100%; height: auto; display: block; border-radius: var(--radius); object-fit: cover; }
+  .post__body { margin-top: 32px; max-width: 760px; }
+  .post__body :global(h1) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .post__body :global(h2) { font-size: clamp(24px, 2.4vw, 30px); }
+  .post__body :global(h3) { font-size: 20px; }
+  .post__body :global(p), .post__body :global(li) { line-height: 1.75; }
+  .post__body :global(img) { border-radius: var(--radius); }
+  .post__author { display: grid; gap: 4px; margin-top: 40px; padding: 20px 22px; background: var(--cream); border-radius: 12px; font-size: 14px; color: var(--muted); }
+  .post__author-k { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--kraft-deep); }
+  .post__author strong { font-size: 16px; }
+  .post__sticky { position: sticky; top: 100px; display: grid; gap: 18px; }
+  .post__more { padding: 22px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+  .post__more h2 { font-size: 20px; margin-bottom: 10px; }
+  .post__more ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .post__more a { font-size: 15px; font-weight: 700; color: var(--ink-2); text-decoration: none; }
+  .post__more a:hover { color: var(--kraft-deep); }
+  @media (max-width: 1024px) { .post { grid-template-columns: minmax(0, 1fr); } .post__sticky { position: static; max-width: 560px; } }
 </style>

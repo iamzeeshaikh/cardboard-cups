@@ -1,5 +1,5 @@
 /**
- * Enquiry endpoint. Runs on the server only — SMTP credentials are read from
+ * Inquiry endpoint. Runs on the server only — SMTP credentials are read from
  * the environment and never reach the browser bundle.
  *
  * Protections: honeypot, per-IP rate limit, strict field validation,
@@ -112,7 +112,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const ip = request.headers.get('cf-connecting-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? clientAddress ?? 'unknown';
 
   if (rateLimited(ip)) {
-    return reply(request, false, 'Too many enquiries from this connection. Please try again shortly.', 429);
+    return reply(request, false, 'Too many inquiries from this connection. Please try again shortly.', 429);
   }
 
   let form: FormData;
@@ -124,7 +124,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   // Honeypot — a filled hidden field means a bot, answered with a plain success.
   if (clean(form.get('company_url'), 200)) {
-    return reply(request, true, 'Thank you — your enquiry has been sent.', 200);
+    return reply(request, true, 'Thank you — your inquiry has been sent.', 200);
   }
 
   const back = safePath(clean(form.get('source'), 200));
@@ -179,10 +179,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // A visitor who filled the form in good faith always lands on /thank-you/.
   // Delivery problems are ours, not theirs — they are logged, never shown.
   if (!host || !user || !pass || !fromEmail) {
-    console.error('[quote] SMTP environment is incomplete — enquiry NOT delivered', {
+    console.error('[quote] SMTP environment is incomplete — inquiry NOT delivered', {
       name, email, phone, productName, source, message,
     });
-    return reply(request, true, 'Thank you — your enquiry has been sent.', 200, { product: productName });
+    return reply(request, true, 'Thank you — your inquiry has been sent.', 200, { product: productName });
   }
 
   const rows: [string, string][] = [
@@ -205,7 +205,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       to: [...LEAD_RECIPIENTS],
       replyTo: { name: headerSafe(name), address: email },
       subject: headerSafe(
-        productName ? `Quote request: ${productName}` : `Website enquiry from ${name}`,
+        productName ? `Quote request: ${productName}` : `Website inquiry from ${name}`,
       ),
       text: [...rows.map(([k, v]) => `${k}: ${v}`), '', 'Message:', message].join('\n'),
       html: [
@@ -218,13 +218,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     });
   } catch (err) {
     // Same rule as above: the visitor still reaches /thank-you/; the payload is
-    // logged in full so a failed enquiry can be recovered from the runtime logs.
-    console.error('[quote] send failed — enquiry NOT delivered:', err, {
+    // logged in full so a failed inquiry can be recovered from the runtime logs.
+    console.error('[quote] send failed — inquiry NOT delivered:', err, {
       name, email, phone, productName, source, message,
     });
   }
 
-  return reply(request, true, 'Thank you — your enquiry has been sent. We reply within one business day.', 200, { product: productName });
+  return reply(request, true, 'Thank you — your inquiry has been sent. We reply within one business day.', 200, { product: productName });
 };
 
 export const GET: APIRoute = () =>

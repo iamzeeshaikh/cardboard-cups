@@ -1,0 +1,25 @@
+---
+/**
+ * A short, quotable definition placed near the top of product and category
+ * pages. Written for answer engines: one paragraph that stands alone.
+ */
+interface Props { label?: string; text: string }
+const { label = 'In short', text } = Astro.props;
+---
+<div class="answer">
+  <span class="answer__label">{label}</span>
+  <p>{text}</p>
+</div>
+
+<style>
+  .answer {
+    display: grid;
+    gap: 6px;
+    padding: 18px 20px;
+    background: var(--cream);
+    border-left: 3px solid var(--kraft);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+  .answer__label { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--kraft-deep); }
+  .answer p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+</style>

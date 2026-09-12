@@ -5,17 +5,29 @@ import ProductCard from '../../components/ProductCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Faq from '../../components/Faq.astro';
 import CtaSection from '../../components/CtaSection.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
 import products from '../../data/products.json';
 import categories from '../../data/categories.json';
 import imageManifest from '../../data/images.json';
-import { CTA, PRICE_FROM } from '../../data/site';
+import factsData from '../../data/content/products-facts.json';
+import { CTA, PRICE_FROM, CONTACT, TOPBAR } from '../../data/site';
 import { breadcrumbs, faqPage, product as productSchema } from '../../lib/schema';
 
 export function getStaticPaths() {
   return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
 }
 
+type Facts = {
+  answer: string;
+  facts: { label: string; value: string }[];
+  highlights: string[];
+  metaTitle?: string;
+  metaDescription?: string;
+};
+const F = factsData as Record<string, Facts>;
+
 const { product } = Astro.props;
+const facts = F[product.slug];
 const bySlug = new Map(products.map((p) => [p.slug, p]));
 const category = categories.find((c) => c.slug === product.category);
 const related = product.related.map((s) => bySlug.get(s)!).filter(Boolean);
@@ -26,15 +38,17 @@ const crumbs = [
   { label: product.name },
 ];
 
-// One Product graph only — the WordPress build emitted two, with conflicting
-// invented ratings. Description is the visible short description.
+const title = facts?.metaTitle ?? product.seo.title ?? `${product.name} | Cardboard Cups`;
+const description = facts?.metaDescription ?? product.seo.description ?? product.shortDescription[0] ?? '';
+
+// One Product graph only. Description is the quotable definition when present.
 const schema = [
   productSchema({
     name: product.name,
     url: product.url,
     sku: product.sku,
     brand: product.brand,
-    description: product.shortDescription[0] ?? product.seo.description ?? '',
+    description: facts?.answer ?? product.shortDescription[0] ?? description,
     images: product.images,
     inStock: product.inStock,
   }),
@@ -42,51 +56,46 @@ const schema = [
   faqPage(product.faqs),
 ];
 
-// Gallery images resolved against the rendition manifest so the main image and
-// its swap targets all carry intrinsic width/height and a WebP srcset.
 const manifest = imageManifest as Record<
   string,
   { width: number; height: number; srcset: { url: string; w: number }[] }
 >;
-const heroSizes = '(max-width: 900px) 92vw, 440px';
+const heroSizes = '(max-width: 900px) 92vw, 520px';
 const gallery = product.images.map((img, i) => {
   const info = manifest[img.src];
   const srcset = info?.srcset?.map((s) => `${s.url} ${s.w}w`).join(', ') ?? '';
-  // Smallest rendition for the thumbnail strip; original as the fallback.
   const thumbRendition = info?.srcset?.[0];
   const thumb = thumbRendition?.url ?? img.src;
   const thumbW = thumbRendition?.w ?? info?.width;
   const thumbH =
     thumbRendition && info ? Math.round((thumbRendition.w * info.height) / info.width) : info?.height;
-  return {
-    src: img.src,
-    srcset,
-    alt: img.alt || `${product.name} image ${i + 1}`,
-    width: info?.width,
-    height: info?.height,
-    thumb,
-    thumbW,
-    thumbH,
-  };
+  return { src: img.src, srcset, alt: img.alt || `${product.name} image ${i + 1}`, width: info?.width, height: info?.height, thumb, thumbW, thumbH };
 });
 const hero = gallery[0];
 const specs = product.specifications;
+// Description tables scroll inside their own box on narrow screens.
+const descriptionHtml = product.description
+  .replace(/<table\b/g, '<div class="table-scroll"><table')
+  .replace(/<\/table>/g, '</table></div>');
+const sections = [
+  { id: 'overview', label: 'Overview' },
+  ...(specs ? [{ id: 'specifications', label: 'Specifications' }] : []),
+  ...(product.faqs.length ? [{ id: 'faqs', label: 'FAQs' }] : []),
+  ...(related.length ? [{ id: 'related', label: 'Related' }] : []),
+];
 ---
 
-<Base
-  title={product.seo.title ?? `${product.name} | Cardboard Cups`}
-  description={product.seo.description ?? product.shortDescription[0] ?? ''}
-  path={product.url}
-  ogImage={product.seo.ogImage}
-  ogType="product"
-  schema={schema}
->
+<Base title={title} description={description} path={product.url} ogImage={product.seo.ogImage} ogType="product" schema={schema}>
+  <Fragment slot="head">
+    {hero?.srcset && <link rel="preload" as="image" imagesrcset={hero.srcset} imagesizes={heroSizes} fetchpriority="high" />}
+  </Fragment>
+
   <Breadcrumbs items={crumbs} />
 
   <div class="container product">
     <div class="product__gallery">
-      {
-        hero && (
+      {hero && (
+        <div class="product__stage">
           <img
             id="main-img"
             class="product__hero"
@@ -100,242 +109,268 @@ const specs = product.specifications;
             fetchpriority="high"
             decoding="async"
           />
-        )
-      }
-      {
-        gallery.length > 1 && (
-          <ul class="product__thumbs">
-            {gallery.map((img, i) => (
-              <li>
-                <button
-                  type="button"
-                  class:list={['thumb-btn', { active: i === 0 }]}
-                  data-src={img.src}
-                  data-srcset={img.srcset || undefined}
-                  data-sizes={img.srcset ? heroSizes : undefined}
-                  data-alt={img.alt}
-                  aria-label={`View image ${i + 1}: ${img.alt}`}
-                >
-                  <img
-                    src={img.thumb}
-                    alt={img.alt}
-                    width={img.thumbW}
-                    height={img.thumbH}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )
-      }
+        </div>
+      )}
+      {gallery.length > 1 && (
+        <ul class="product__thumbs">
+          {gallery.map((img, i) => (
+            <li>
+              <button
+                type="button"
+                class:list={['thumb-btn', { active: i === 0 }]}
+                data-src={img.src}
+                data-srcset={img.srcset || undefined}
+                data-sizes={img.srcset ? heroSizes : undefined}
+                data-alt={img.alt}
+                aria-label={`View image ${i + 1}: ${img.alt}`}
+              >
+                <img src={img.thumb} alt={img.alt} width={img.thumbW} height={img.thumbH} loading="lazy" decoding="async" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
 
     <div class="product__summary">
+      {category && <p class="eyebrow">{category.name}</p>}
       <h1>{product.name}</h1>
-      {product.shortDescription.map((p) => <p>{p}</p>)}
+      <p class="product__short">{product.shortDescription[0]}</p>
 
-      <p class="product__price">
-        <span class="product__price-label">{PRICE_FROM.label}</span>
-        <span class="product__price-amount">{PRICE_FROM.amount}</span>
-      </p>
+      {facts?.highlights?.length > 0 && (
+        <ul class="product__highlights">
+          {facts.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+      )}
 
-      <p class="product__stock">
-        {product.inStock ? 'Available in Stock' : 'Made to order'}
-      </p>
-
-      {/* No checkout exists on this site, so the buying control is a quote request. */}
-      <div class="product__actions">
-        <a class="btn btn--primary" href={`${CTA.quote.href}?product=${encodeURIComponent(product.name)}`}>
-          Get Free Quote
-        </a>
-        <a class="btn btn--outline" href="/contact-us/">Request Bulk Pricing</a>
+      <div class="product__pricebar">
+        <div>
+          <span class="product__price-label">{PRICE_FROM.label}</span>
+          <span class="product__price-amount">{PRICE_FROM.amount}<small> / unit</small></span>
+        </div>
+        <span class="chip chip--sage">{product.inStock ? 'Available to order' : 'Made to order'}</span>
       </div>
+
+      <div class="product__actions">
+        <a class="btn btn--primary" href={`${CTA.quote.href}?product=${encodeURIComponent(product.name)}`}>Get a Free Quote</a>
+        <a class="btn btn--outline" href={CONTACT.phoneHref}>Call {CONTACT.phone}</a>
+      </div>
+
+      {facts?.facts?.length > 0 && (
+        <dl class="facts">
+          {facts.facts.map((f) => (
+            <div class="facts__row"><dt>{f.label}</dt><dd>{f.value}</dd></div>
+          ))}
+        </dl>
+      )}
+
+      <ul class="product__assure">
+        {TOPBAR.items.map((i) => <li>{i.label}</li>)}
+      </ul>
 
       <dl class="product__meta">
         <div><dt>SKU</dt><dd>{product.sku}</dd></div>
-        {category && (
-          <div><dt>Category</dt><dd><a href={category.url}>{category.name}</a></dd></div>
-        )}
         <div><dt>Brand</dt><dd>{product.brand}</dd></div>
       </dl>
     </div>
 
     <aside class="product__aside">
-      <QuoteForm id="product" product={product.name} />
+      <QuoteForm id="product" product={product.name} heading="Quote this product" />
     </aside>
   </div>
 
-  <div class="container">
-    <div class="tabs" data-tabs>
-      <div class="tabs__list" role="tablist" aria-label="Product information">
-        <button id="tab-description" role="tab" aria-controls="panel-description" aria-selected="true" class="tabs__tab">Description</button>
-        {specs && <button id="tab-specifications" role="tab" aria-controls="panel-specifications" aria-selected="false" tabindex="-1" class="tabs__tab">Specifications</button>}
-        {product.faqs.length > 0 && <button id="tab-faqs" role="tab" aria-controls="panel-faqs" aria-selected="false" tabindex="-1" class="tabs__tab">Faqs</button>}
-      </div>
-
-      <section id="panel-description" role="tabpanel" aria-labelledby="tab-description" class="tabs__panel" tabindex="0">
-        <h2 class="tabs__heading">Description</h2>
-        <div class="prose" set:html={product.description} />
-      </section>
-
-      {
-        specs && (
-          <section id="panel-specifications" role="tabpanel" aria-labelledby="tab-specifications" class="tabs__panel" tabindex="0" hidden>
-            <h2 class="tabs__heading">Specifications</h2>
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr>{specs.headers.map((h) => <th scope="col">{h}</th>)}</tr>
-                </thead>
-                <tbody>
-                  {specs.rows.map((row) => (
-                    <tr>
-                      {row.map((cell, i) =>
-                        i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>,
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )
-      }
-
-      {
-        product.faqs.length > 0 && (
-          <section id="panel-faqs" role="tabpanel" aria-labelledby="tab-faqs" class="tabs__panel" tabindex="0" hidden>
-            <h2 class="tabs__heading">Faqs</h2>
-            <Faq items={product.faqs} />
-          </section>
-        )
-      }
+  {/* in-page navigation */}
+  <div class="jump" data-jump>
+    <div class="container jump__inner">
+      <nav aria-label="On this page">
+        <ul>{sections.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}</ul>
+      </nav>
+      <a class="btn btn--primary btn--sm" href={`${CTA.quote.href}?product=${encodeURIComponent(product.name)}`}>Get a quote</a>
     </div>
   </div>
 
-  {
-    related.length > 0 && (
-      <section class="section">
-        <div class="container">
-          <h2 class="section__title">Related Products</h2>
-          <div class="grid grid--4">
-            {related.map((p) => (
-              <ProductCard href={p.url} name={p.name} image={p.images[0]} headingLevel={3} />
-            ))}
-          </div>
+  <section id="overview" class="section section--tight">
+    <div class="container detail">
+      <div class="detail__main">
+        {facts?.answer && <AnswerBox label={`What are ${product.name.toLowerCase()}?`} text={facts.answer} />}
+        <div class="prose detail__prose" set:html={descriptionHtml} />
+      </div>
+      <aside class="detail__side">
+        <div class="side-card">
+          <h2>Need a spec sheet?</h2>
+          <p>Tell us the drink, the volume and the artwork. We come back with size, wall, lining and print recommendations in writing.</p>
+          <a class="btn btn--dark btn--block" href={`${CTA.quote.href}?product=${encodeURIComponent(product.name)}`}>Request specification</a>
         </div>
-      </section>
-    )
-  }
+        {category && (
+          <div class="side-card side-card--plain">
+            <h2>More in {category.name}</h2>
+            <ul class="side-links">
+              {category.products.filter((s) => s !== product.slug).slice(0, 8).map((s) => {
+                const p = bySlug.get(s);
+                return p ? <li><a href={p.url}>{p.name}</a></li> : null;
+              })}
+              <li><a class="link-arrow" href={category.url}>All {category.name.toLowerCase()}</a></li>
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
 
-  <CtaSection />
+  {specs && (
+    <section id="specifications" class="section section--cream section--tight">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Specifications</p>
+          <h2>{product.name} at a glance</h2>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr>{specs.headers.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+            <tbody>
+              {specs.rows.map((row) => (
+                <tr>{row.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {product.faqs.length > 0 && (
+    <section id="faqs" class="section section--tight">
+      <div class="container faqs">
+        <div class="faqs__head">
+          <p class="eyebrow">FAQs</p>
+          <h2>Questions buyers ask about {product.name.toLowerCase()}</h2>
+          <p>Still unsure? <a href={CONTACT.phoneHref}>Call {CONTACT.phone}</a> or send the form and a specialist replies within a day.</p>
+        </div>
+        <Faq items={product.faqs} />
+      </div>
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section id="related" class="section section--cream section--tight">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">You may also need</p>
+          <h2>Related products</h2>
+        </div>
+        <div class="grid grid--4">
+          {related.map((p) => (
+            <ProductCard href={p.url} name={p.name} image={p.images[0]} blurb={F[p.slug]?.highlights?.[0]} headingLevel={3} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaSection heading={`Ready to order ${product.name.toLowerCase()}?`} />
 </Base>
 
 <style>
   .product {
     display: grid;
-    grid-template-columns: 400px minmax(0, 1fr) 360px;
-    gap: 40px;
-    padding-block: 40px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) 360px;
+    gap: clamp(28px, 4vw, 48px);
+    padding-block: 22px 48px;
     align-items: start;
   }
-  .product__hero {
-    width: 100%; height: auto; display: block; aspect-ratio: 1/1;
-    border: 1px solid var(--card-line); border-radius: 4px; object-fit: cover;
-    background: var(--white);
-  }
-  .product__thumbs {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-    margin: 10px 0 0; padding: 0; list-style: none;
-  }
+  .product__stage { border-radius: var(--radius); overflow: hidden; background: var(--cream); border: 1px solid var(--line); }
+  .product__hero { width: 100%; height: auto; display: block; aspect-ratio: 1/1; object-fit: cover; }
+  .product__thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
   .product__thumbs li { margin: 0; }
   .thumb-btn {
     display: block; width: 100%; padding: 0; margin: 0;
-    background: var(--white); cursor: pointer; overflow: hidden;
-    border: 1px solid var(--card-line); border-radius: 3px;
+    background: var(--cream); cursor: pointer; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 10px;
+    transition: border-color 0.15s, transform 0.15s;
   }
-  .thumb-btn img {
-    width: 100%; height: auto; display: block; object-fit: cover; aspect-ratio: 1/1;
-  }
-  .thumb-btn:hover { border-color: var(--peach-text); }
-  .thumb-btn.active {
-    border-color: var(--peach-text);
-    outline: 2px solid var(--peach-text); outline-offset: -2px;
-  }
+  .thumb-btn img { width: 100%; height: auto; display: block; object-fit: cover; aspect-ratio: 1/1; }
+  .thumb-btn:hover { border-color: var(--kraft); transform: translateY(-2px); }
+  .thumb-btn.active { border-color: var(--kraft); box-shadow: 0 0 0 2px var(--kraft-tint); }
 
-  .product__summary h1 { font-size: 30px; }
-  .product__summary p { font-size: var(--fs-small); }
-  .product__price {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin-bottom: 10px;
+  .product__summary h1 { font-size: clamp(30px, 3.2vw, 42px); margin-bottom: 12px; }
+  .product__short { font-size: 16px; color: var(--body); }
+  .product__highlights { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .product__highlights li { position: relative; padding-left: 26px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+  .product__highlights li::before {
+    content: ''; position: absolute; left: 0; top: 3px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--sage-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6' fill='none' stroke='%235f7d6c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px no-repeat;
   }
-  .product__price-label { font-size: var(--fs-h3); font-weight: 700; color: var(--ink); }
-  .product__price-amount { font-size: var(--fs-h3); font-weight: 800; color: var(--ink); }
-  .product__stock { color: var(--peach-text); font-weight: 700; }
-  .product__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+  .product__pricebar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin: 22px 0 16px; padding: 14px 16px; background: var(--cream); border-radius: 12px;
+  }
+  .product__price-label { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .product__price-amount { font-family: var(--font-display); font-size: 30px; color: var(--ink); line-height: 1.1; }
+  .product__price-amount small { font-family: var(--font-body); font-size: 13px; font-weight: 700; color: var(--muted); }
+  .product__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
 
-  .product__meta { margin: 0; font-size: var(--fs-small); }
-  .product__meta > div { display: flex; gap: 8px; margin-bottom: 4px; }
-  .product__meta dt { font-weight: 700; color: var(--ink); }
+  .facts { margin: 0 0 18px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .facts__row { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .facts__row:last-child { border-bottom: 0; }
+  .facts__row:nth-child(odd) { background: var(--paper); }
+  .facts dt { font-weight: 800; color: var(--muted); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 2px; }
+  .facts dd { margin: 0; color: var(--ink); font-weight: 600; }
+
+  .product__assure { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 13px; font-weight: 700; color: var(--sage); }
+  .product__assure li::before { content: '✓ '; }
+  .product__meta { margin: 0; display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
+  .product__meta > div { display: flex; gap: 6px; }
+  .product__meta dt { font-weight: 800; }
   .product__meta dd { margin: 0; }
-  .product__meta a { color: var(--peach-text); }
 
-  .product__aside { position: sticky; top: 20px; }
+  .product__aside { position: sticky; top: 96px; }
 
-  @media (max-width: 1100px) {
-    .product { grid-template-columns: 340px minmax(0, 1fr); }
-    .product__aside { grid-column: 1 / -1; position: static; max-width: 480px; }
+  @media (max-width: 1180px) {
+    .product { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .product__aside { grid-column: 1 / -1; position: static; max-width: 560px; }
   }
   @media (max-width: 760px) {
-    .product { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-block: 26px; }
+    .product { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 14px 36px; }
     .product__aside { max-width: none; }
+    .product__actions .btn { flex: 1; }
   }
 
-  .tabs { margin-bottom: 30px; }
-  .tabs__list {
-    display: flex; flex-wrap: wrap; gap: 2px;
-    border-bottom: 1px solid var(--line);
-  }
-  .tabs__tab {
-    padding: 11px 18px;
-    font: inherit; font-size: var(--fs-small); font-weight: 600;
-    color: var(--body);
-    background: var(--card-bg);
-    border: 1px solid var(--line); border-bottom: 0;
-    border-radius: 4px 4px 0 0;
-    cursor: pointer;
-  }
-  .tabs__tab[aria-selected='true'] { background: var(--white); color: var(--ink); position: relative; top: 1px; }
-  .tabs__panel { padding-top: 28px; }
-  .tabs__panel:focus-visible { outline-offset: -3px; }
-  .tabs__heading { font-size: var(--fs-h2); }
-  /* With tabs live the panel heading only repeats the tab label, so it is
-     hidden visually but kept for screen readers and for the no-JS layout
-     below, where every panel is shown at once and the headings separate them. */
-  .tabs[data-enhanced] .tabs__heading {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .tabs[data-enhanced] .tabs__panel { padding-top: 24px; }
+  /* jump bar */
+  .jump { position: sticky; top: 79px; z-index: 40; background: rgb(255 253 249 / 94%); backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
+  .jump__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; }
+  .jump ul { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
+  .jump li { margin: 0; }
+  .jump a:not(.btn) { display: inline-block; padding: 8px 12px; font-size: 14px; font-weight: 700; color: var(--ink-2); text-decoration: none; border-radius: var(--radius-pill); white-space: nowrap; }
+  .jump a:not(.btn):hover, .jump a[aria-current='true'] { background: var(--cream); color: var(--kraft-deep); }
+  @media (max-width: 1024px) { .jump { top: 67px; } }
+  @media (max-width: 640px) { .jump .btn { display: none; } }
 
-  /* Without JS every panel stays visible, so no content is ever unreachable. */
-  .tabs:not([data-enhanced]) .tabs__list { display: none; }
-  .tabs:not([data-enhanced]) .tabs__panel[hidden] { display: block; }
+  /* detail */
+  .detail { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(32px, 5vw, 64px); align-items: start; }
+  .detail__main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; min-width: 0; }
+  .detail__prose :global(h2) { font-size: clamp(24px, 2.4vw, 30px); }
+  .detail__prose :global(h3) { font-size: 20px; }
+  .detail__prose :global(.table-scroll) { margin: 0; }
+  .detail__prose :global(.table-scroll table) { min-width: 560px; }
+  .detail__side { position: sticky; top: 150px; display: grid; gap: 18px; }
+  .side-card { padding: 24px; background: var(--espresso); color: #d9cec3; border-radius: var(--radius); }
+  .side-card h2 { color: var(--white); font-size: 22px; margin-bottom: 8px; }
+  .side-card p { font-size: 14px; margin-bottom: 18px; }
+  .side-card--plain { background: var(--white); border: 1px solid var(--line); color: var(--body); }
+  .side-card--plain h2 { color: var(--ink); }
+  .side-links { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; font-weight: 600; }
+  .side-links a { color: var(--ink-2); text-decoration: none; }
+  .side-links a:hover { color: var(--kraft-deep); }
+  @media (max-width: 1024px) { .detail { grid-template-columns: minmax(0, 1fr); } .detail__side { position: static; } }
+
+  .faqs { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .faqs__head { position: sticky; top: 150px; }
+  .faqs__head p:last-child { color: var(--muted); font-size: 15px; }
+  .faqs__head a { color: var(--ink); font-weight: 700; }
+  @media (max-width: 900px) { .faqs { grid-template-columns: minmax(0, 1fr); } .faqs__head { position: static; } }
 </style>
 
 <script>
-  // Product gallery: clicking a thumbnail swaps the main image in place.
-  // Every gallery image is pre-warmed so the swap is instant.
   const mainImg = document.getElementById('main-img') as HTMLImageElement | null;
   const thumbBtns = [...document.querySelectorAll<HTMLButtonElement>('.thumb-btn')];
   if (mainImg && thumbBtns.length > 0) {
@@ -347,13 +382,9 @@ const specs = product.specifications;
       const img = new Image();
       img.fetchPriority = 'low';
       img.decoding = 'async';
-      if (btn.dataset.srcset) {
-        img.sizes = btn.dataset.sizes || '';
-        img.srcset = btn.dataset.srcset;
-      }
+      if (btn.dataset.srcset) { img.sizes = btn.dataset.sizes || ''; img.srcset = btn.dataset.srcset; }
       img.src = src;
     };
-
     thumbBtns.forEach((btn) => {
       btn.addEventListener('pointerenter', () => warm(btn));
       btn.addEventListener('touchstart', () => warm(btn), { passive: true });
@@ -361,52 +392,31 @@ const specs = product.specifications;
         if (!btn.dataset.src) return;
         thumbBtns.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        // srcset first, then src, so the browser never resolves a stale pair.
         if (btn.dataset.sizes) mainImg.sizes = btn.dataset.sizes;
         mainImg.srcset = btn.dataset.srcset || '';
         mainImg.src = btn.dataset.src;
         if (btn.dataset.alt) mainImg.alt = btn.dataset.alt;
       });
     });
-
     const warmAll = () => thumbBtns.forEach(warm);
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(warmAll, { timeout: 3000 });
-    } else if (document.readyState === 'complete') {
-      setTimeout(warmAll, 500);
-    } else {
-      window.addEventListener('load', () => setTimeout(warmAll, 500), { once: true });
-    }
+    if ('requestIdleCallback' in window) requestIdleCallback(warmAll, { timeout: 3000 });
+    else window.addEventListener('load', () => setTimeout(warmAll, 500), { once: true });
   }
 
-  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    if (tabs.length < 2) return;
-    root.setAttribute('data-enhanced', '');
-
-    const select = (next: HTMLButtonElement, focus = true) => {
-      tabs.forEach((tab) => {
-        const on = tab === next;
-        tab.setAttribute('aria-selected', String(on));
-        tab.tabIndex = on ? 0 : -1;
-        const panel = document.getElementById(tab.getAttribute('aria-controls')!);
-        panel?.toggleAttribute('hidden', !on);
-      });
-      if (focus) next.focus();
-    };
-
-    tabs.forEach((tab) => tab.addEventListener('click', () => select(tab, false)));
-
-    root.querySelector('[role="tablist"]')?.addEventListener('keydown', (e) => {
-      const evt = e as KeyboardEvent;
-      const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
-      if (i < 0) return;
-      const map: Record<string, number> = {
-        ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1,
-      };
-      if (!(evt.key in map)) return;
-      evt.preventDefault();
-      select(tabs[(map[evt.key] + tabs.length) % tabs.length]);
-    });
-  });
+  // Highlight the in-page link for the section currently in view.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-jump] a[href^="#"]')];
+  const targets = links.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean) as HTMLElement[];
+  if (links.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          links.forEach((a) => a.removeAttribute('aria-current'));
+          links.find((a) => a.hash === `#${e.target.id}`)?.setAttribute('aria-current', 'true');
+        }
+      },
+      { rootMargin: '-140px 0px -60% 0px' },
+    );
+    targets.forEach((t) => io.observe(t));
+  }
 </script>
