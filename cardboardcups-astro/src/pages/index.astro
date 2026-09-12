@@ -84,12 +84,12 @@ const HERO_IMG_3 = '/wp-content/uploads/2025/12/Heat-Protection-Cup-Sleeve.jpg';
   {/* ------------------------------------------------------------ categories */}
   <section class="section section--tight">
     <div class="container">
-      <SectionHead eyebrow="Browse by category" title="Every cup a food business needs" lead="Three ranges, one supplier. Plain stock or printed with your brand, quoted to your exact size and quantity." />
+      <SectionHead eyebrow="Browse by category" title="Every cup a food business needs" lead="Six ranges, one supplier. Plain stock or printed with your brand, quoted to your exact size and quantity." />
       <div class="cats">
-        {categories.map((c, i) => (
-          <a class={`cat reveal${i === 2 ? ' cat--wide' : ''}`} href={c.url}>
+        {categories.map((c) => (
+          <a class="cat reveal" href={c.url}>
             {c.cardImage && (
-              <SmartImage src={c.cardImage.src} alt={c.cardImage.alt} sizes="(max-width: 700px) 92vw, 620px" ratio={i === 2 ? '16/9' : '4/3'} />
+              <SmartImage src={c.cardImage.src} alt={c.cardImage.alt} sizes="(max-width: 700px) 92vw, 400px" ratio="4/3" />
             )}
             <span class="cat__body">
               <span class="cat__count">{c.products.length} {c.products.length === 1 ? 'product' : 'products'}</span>
@@ -125,7 +125,7 @@ const HERO_IMG_3 = '/wp-content/uploads/2025/12/Heat-Protection-Cup-Sleeve.jpg';
     <div class="container">
       <div class="range__head">
         <SectionHead eyebrow="Popular products" title="Our cardboard cup range" lead="Coffee cups, sleeves and baking cups our buyers order most, all available plain or custom printed." />
-        <a class="btn btn--outline" href="/shop/">View all 18 products</a>
+        <a class="btn btn--outline" href="/shop/">View all {products.length} products</a>
       </div>
       <div class="grid grid--4">
         {rangeItems.map((p, i) => (
@@ -304,7 +304,7 @@ const HERO_IMG_3 = '/wp-content/uploads/2025/12/Heat-Protection-Cup-Sleeve.jpg';
   }
 
   /* categories */
-  .cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   .cat {
     position: relative;
     display: block;
@@ -315,10 +315,8 @@ const HERO_IMG_3 = '/wp-content/uploads/2025/12/Heat-Protection-Cup-Sleeve.jpg';
     text-decoration: none;
     box-shadow: var(--shadow);
   }
-  .cat--wide { grid-column: 1 / -1; }
   .cat :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.92; transition: transform 0.8s var(--ease); }
   .cat:hover :global(img) { transform: scale(1.04); }
-  .cat--wide :global(img) { max-height: 420px; }
   .cat__body {
     position: absolute;
     inset: auto 0 0 0;
@@ -332,7 +330,8 @@ const HERO_IMG_3 = '/wp-content/uploads/2025/12/Heat-Protection-Cup-Sleeve.jpg';
   .cat__go { margin-top: 6px; font-size: 14px; font-weight: 800; }
   .cat__go span { display: inline-block; transition: transform 0.2s var(--ease); }
   .cat:hover .cat__go span { transform: translateX(4px); }
-  @media (max-width: 700px) { .cats { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1024px) { .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .cats { grid-template-columns: minmax(0, 1fr); } }
 
   /* intro */
   .intro__media { position: relative; }

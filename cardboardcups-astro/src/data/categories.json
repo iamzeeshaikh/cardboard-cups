@@ -1,92 +1,187 @@
 [
- {
-  "slug": "baking-cups",
-  "name": "Baking Cups",
-  "url": "/product-category/baking-cups/",
-  "products": [
-   "cardboard-baking-cups",
-   "cardboard-cupcake-cups",
-   "cardboard-muffin-cups"
-  ],
-  "cardImage": {
-   "src": "/wp-content/uploads/2025/12/Muffin-Tray-Cupcake-Cups.jpg",
-   "alt": "Muffin Tray Cupcake Cups",
-   "title": "Muffin Tray Cupcake Cups",
-   "available": true
+  {
+    "slug": "cup-types",
+    "name": "Cup Types",
+    "url": "/product-category/cup-types/",
+    "products": [
+      "small-cardboard-cups",
+      "cardboard-cups-for-hot-drinks",
+      "disposable-cardboard-cups",
+      "cardboard-cups-for-food",
+      "cardboard-soup-cups",
+      "cardboard-milkshake-cups",
+      "cardboard-coffee-cups",
+      "cardboard-coffee-cups-with-lids",
+      "cardboard-tea-cups",
+      "cardboard-mugs",
+      "corrugated-paper-cups",
+      "white-cardboard-cups",
+      "christmas-cardboard-cups",
+      "double-wall-cardboard-cups",
+      "single-wall-cardboard-cups",
+      "cardboard-cold-drink-cups",
+      "cardboard-hot-chocolate-cups",
+      "cardboard-cups-with-handles",
+      "eco-friendly-cardboard-cups"
+    ],
+    "cardImage": {
+      "src": "/wp-content/uploads/2025/12/Carry-Safe-White-Cups.jpg",
+      "alt": "Carry Safe White Cups",
+      "title": "Carry Safe White Cups",
+      "available": true
+    },
+    "heroImage": {
+      "src": "/wp-content/uploads/2025/12/Paperboard-Baking-Cups.jpg",
+      "alt": "Cup Types",
+      "title": "Cup Types",
+      "available": true
+    },
+    "seo": {
+      "title": "Cardboard Cups | All Cup Types | Eco-Friendly | Bulk Orders",
+      "description": "Shop all cardboard cup types for coffee, tea, soup & food. Hot & cold drinks. Custom printing. Wholesale pricing. Ships to USA, UK & Australia.",
+      "focusKeyword": "Cup Types"
+    }
   },
-  "heroImage": {
-   "src": "/wp-content/uploads/2025/12/Baking-Cups-Packaging.jpg",
-   "alt": "Baking Cups",
-   "title": "Baking Cups",
-   "available": true
+  {
+    "slug": "cup-sizes",
+    "name": "Cup Sizes",
+    "url": "/product-category/cup-sizes/",
+    "products": [
+      "4-oz-cardboard-cups",
+      "8-oz-cardboard-cups",
+      "12-oz-cardboard-cups",
+      "16-oz-cardboard-cups",
+      "20-oz-cardboard-cups"
+    ],
+    "cardImage": {
+      "src": "/wp-content/uploads/2026/09/12-oz-cardboard-cups.jpg",
+      "alt": "12 oz cardboard cups in a range of sizes",
+      "title": "12 oz cardboard cups in a range of sizes",
+      "available": true
+    },
+    "heroImage": {
+      "src": "/wp-content/uploads/2026/09/16-oz-cardboard-cups.jpg",
+      "alt": "Cardboard cups from 4 oz to 20 oz",
+      "title": "Cardboard cups from 4 oz to 20 oz",
+      "available": true
+    },
+    "seo": {
+      "title": "Cardboard Cup Sizes 4 oz to 20 oz | Cardboard Cups",
+      "description": "Cardboard cups by size: 4 oz, 8 oz, 12 oz, 16 oz and 20 oz. Match lids by rim, plain or custom printed from 100 units, free US delivery.",
+      "focusKeyword": "cardboard cup sizes"
+    }
   },
-  "seo": {
-   "title": "Baking Cups For Muffins And Cupcakes | Cardboard Cups",
-   "description": "Baking cups for muffins, cupcakes, mini cakes, and bakery portions with custom design, custom quote, print options, and free delivery in USA.",
-   "focusKeyword": "Baking Cups"
+  {
+    "slug": "custom-printed-cups",
+    "name": "Custom Printed Cups",
+    "url": "/product-category/custom-printed-cups/",
+    "products": [
+      "custom-printed-cardboard-cups",
+      "kraft-cardboard-cups",
+      "black-cardboard-cups",
+      "colored-cardboard-cups"
+    ],
+    "cardImage": {
+      "src": "/wp-content/uploads/2026/09/custom-printed-cardboard-cups.jpg",
+      "alt": "Custom printed cardboard cups with brand artwork",
+      "title": "Custom printed cardboard cups with brand artwork",
+      "available": true
+    },
+    "heroImage": {
+      "src": "/wp-content/uploads/2026/09/colored-cardboard-cups.jpg",
+      "alt": "Colored and printed cardboard cups in stacks",
+      "title": "Colored and printed cardboard cups in stacks",
+      "available": true
+    },
+    "seo": {
+      "title": "Custom Printed Cardboard Cups Wholesale | Cardboard Cups",
+      "description": "Custom printed cardboard cups with your logo or full-color artwork, plus kraft, black and colored cups. Proof before print, 100-unit minimum, free US delivery.",
+      "focusKeyword": "custom printed cardboard cups"
+    }
+  },
+  {
+    "slug": "food-cups",
+    "name": "Food Cups",
+    "url": "/product-category/food-cups/",
+    "products": [
+      "cardboard-ice-cream-cups",
+      "cardboard-ice-cream-cups-with-lids",
+      "cardboard-portion-cups",
+      "cardboard-sauce-cups",
+      "cardboard-dessert-cups",
+      "cardboard-snack-cups"
+    ],
+    "cardImage": {
+      "src": "/wp-content/uploads/2026/09/cardboard-snack-cups.jpg",
+      "alt": "Kraft cardboard snack cups filled with fries and fruit",
+      "title": "Kraft cardboard snack cups filled with fries and fruit",
+      "available": true
+    },
+    "heroImage": {
+      "src": "/wp-content/uploads/2026/09/cardboard-ice-cream-cups.jpg",
+      "alt": "Printed cardboard ice cream cups with dome lids",
+      "title": "Printed cardboard ice cream cups with dome lids",
+      "available": true
+    },
+    "seo": {
+      "title": "Cardboard Food Cups for Ice Cream, Sauces & Snacks | Cardboard Cups",
+      "description": "Food-grade cardboard cups for ice cream, portions, sauces, desserts and snacks. Grease-resistant board, matching lids, custom printing from 100 units.",
+      "focusKeyword": "cardboard food cups"
+    }
+  },
+  {
+    "slug": "baking-cups",
+    "name": "Baking Cups",
+    "url": "/product-category/baking-cups/",
+    "products": [
+      "cardboard-baking-cups",
+      "cardboard-cupcake-cups",
+      "cardboard-muffin-cups"
+    ],
+    "cardImage": {
+      "src": "/wp-content/uploads/2025/12/Muffin-Tray-Cupcake-Cups.jpg",
+      "alt": "Muffin Tray Cupcake Cups",
+      "title": "Muffin Tray Cupcake Cups",
+      "available": true
+    },
+    "heroImage": {
+      "src": "/wp-content/uploads/2025/12/Baking-Cups-Packaging.jpg",
+      "alt": "Baking Cups",
+      "title": "Baking Cups",
+      "available": true
+    },
+    "seo": {
+      "title": "Baking Cups For Muffins And Cupcakes | Cardboard Cups",
+      "description": "Baking cups for muffins, cupcakes, mini cakes, and bakery portions with custom design, custom quote, print options, and free delivery in USA.",
+      "focusKeyword": "Baking Cups"
+    }
+  },
+  {
+    "slug": "cup-sleeves",
+    "name": "Sleeves, Lids & Carriers",
+    "url": "/product-category/cup-sleeves/",
+    "products": [
+      "cardboard-coffee-sleeves",
+      "cardboard-cup-sleeves",
+      "cardboard-cup-lids",
+      "cardboard-cup-carriers"
+    ],
+    "cardImage": {
+      "src": "/wp-content/uploads/2025/12/Heat-Protection-Cup-Sleeve.jpg",
+      "alt": "Heat Protection Cup Sleeve",
+      "title": "Heat Protection Cup Sleeve",
+      "available": true
+    },
+    "heroImage": {
+      "src": "/wp-content/uploads/2025/12/stackable-cup-sleeves.jpg",
+      "alt": "Cup Sleeves",
+      "title": "Cup Sleeves",
+      "available": true
+    },
+    "seo": {
+      "title": "Cup Sleeves, Lids & Carriers | Cardboard Cups",
+      "description": "Cup sleeves for hot drink cups with better grip, heat comfort, custom design, custom quote, print options, and free delivery in USA.",
+      "focusKeyword": "Cup Sleeve"
+    }
   }
- },
- {
-  "slug": "cup-sleeves",
-  "name": "Cup Sleeves",
-  "url": "/product-category/cup-sleeves/",
-  "products": [
-   "cardboard-coffee-sleeves",
-   "cardboard-cup-sleeves"
-  ],
-  "cardImage": {
-   "src": "/wp-content/uploads/2025/12/Heat-Protection-Cup-Sleeve.jpg",
-   "alt": "Heat Protection Cup Sleeve",
-   "title": "Heat Protection Cup Sleeve",
-   "available": true
-  },
-  "heroImage": {
-   "src": "/wp-content/uploads/2025/12/stackable-cup-sleeves.jpg",
-   "alt": "Cup Sleeves",
-   "title": "Cup Sleeves",
-   "available": true
-  },
-  "seo": {
-   "title": "Cup Sleeves For Hot Drink Cups | Cardboard Cups",
-   "description": "Cup sleeves for hot drink cups with better grip, heat comfort, custom design, custom quote, print options, and free delivery in USA.",
-   "focusKeyword": "Cup Sleeve"
-  }
- },
- {
-  "slug": "cup-types",
-  "name": "Cup Types",
-  "url": "/product-category/cup-types/",
-  "products": [
-   "small-cardboard-cups",
-   "cardboard-cups-for-hot-drinks",
-   "disposable-cardboard-cups",
-   "cardboard-cups-for-food",
-   "cardboard-soup-cups",
-   "cardboard-milkshake-cups",
-   "cardboard-coffee-cups",
-   "cardboard-coffee-cups-with-lids",
-   "cardboard-tea-cups",
-   "cardboard-mugs",
-   "corrugated-paper-cups",
-   "white-cardboard-cups",
-   "christmas-cardboard-cups"
-  ],
-  "cardImage": {
-   "src": "/wp-content/uploads/2025/12/Carry-Safe-White-Cups.jpg",
-   "alt": "Carry Safe White Cups",
-   "title": "Carry Safe White Cups",
-   "available": true
-  },
-  "heroImage": {
-   "src": "/wp-content/uploads/2025/12/Paperboard-Baking-Cups.jpg",
-   "alt": "Cup Types",
-   "title": "Cup Types",
-   "available": true
-  },
-  "seo": {
-   "title": "Cardboard Cups | All Cup Types | Eco-Friendly | Bulk Orders",
-   "description": "Shop all cardboard cup types for coffee, tea, soup & food. Hot & cold drinks. Custom printing. Wholesale pricing. Ships to USA, UK & Australia.",
-   "focusKeyword": "Cup Types"
-  }
- }
 ]

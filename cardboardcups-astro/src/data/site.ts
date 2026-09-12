@@ -74,26 +74,64 @@ export type NavItem = {
   children?: { label: string; href: string }[];
 };
 
-/** Header menu, matching the WordPress nav_menu order exactly. */
+/** Header menu. The logo links home, so "Home" is not repeated here. */
 export const NAV: NavItem[] = [
-  { label: 'Home', href: '/' },
   {
     label: 'Cup Types',
     href: '/product-category/cup-types/',
     children: [
+      { label: 'Cardboard Coffee Cups', href: '/product/cardboard-coffee-cups/' },
+      { label: 'Coffee Cups With Lids', href: '/product/cardboard-coffee-cups-with-lids/' },
       { label: 'Cardboard Cups For Hot Drinks', href: '/product/cardboard-cups-for-hot-drinks/' },
+      { label: 'Double Wall Cardboard Cups', href: '/product/double-wall-cardboard-cups/' },
+      { label: 'Single Wall Cardboard Cups', href: '/product/single-wall-cardboard-cups/' },
+      { label: 'Corrugated Paper Cups', href: '/product/corrugated-paper-cups/' },
+      { label: 'Cardboard Tea Cups', href: '/product/cardboard-tea-cups/' },
+      { label: 'Cardboard Hot Chocolate Cups', href: '/product/cardboard-hot-chocolate-cups/' },
+      { label: 'Cardboard Cold Drink Cups', href: '/product/cardboard-cold-drink-cups/' },
+      { label: 'Cardboard Milkshake Cups', href: '/product/cardboard-milkshake-cups/' },
       { label: 'Disposable Cardboard Cups', href: '/product/disposable-cardboard-cups/' },
+      { label: 'Small Cardboard Cups', href: '/product/small-cardboard-cups/' },
+      { label: 'Cardboard Mugs', href: '/product/cardboard-mugs/' },
+      { label: 'Cardboard Cups With Handles', href: '/product/cardboard-cups-with-handles/' },
+      { label: 'White Cardboard Cups', href: '/product/white-cardboard-cups/' },
+      { label: 'Eco-Friendly Cardboard Cups', href: '/product/eco-friendly-cardboard-cups/' },
       { label: 'Cardboard Cups For Food', href: '/product/cardboard-cups-for-food/' },
       { label: 'Cardboard Soup Cups', href: '/product/cardboard-soup-cups/' },
-      { label: 'Cardboard Milkshake Cups', href: '/product/cardboard-milkshake-cups/' },
-      { label: 'Cardboard Coffee Cups', href: '/product/cardboard-coffee-cups/' },
-      { label: 'Cardboard Tea Cups', href: '/product/cardboard-tea-cups/' },
-      { label: 'Cardboard Coffee Cups With Lids', href: '/product/cardboard-coffee-cups-with-lids/' },
-      { label: 'Cardboard Mugs', href: '/product/cardboard-mugs/' },
-      { label: 'Corrugated Paper Cups', href: '/product/corrugated-paper-cups/' },
-      { label: 'White Cardboard Cups', href: '/product/white-cardboard-cups/' },
       { label: 'Christmas Cardboard Cups', href: '/product/christmas-cardboard-cups/' },
-      { label: 'Small Cardboard Cups', href: '/product/small-cardboard-cups/' },
+    ],
+  },
+  {
+    label: 'Cup Sizes',
+    href: '/product-category/cup-sizes/',
+    children: [
+      { label: '4 oz Cardboard Cups', href: '/product/4-oz-cardboard-cups/' },
+      { label: '8 oz Cardboard Cups', href: '/product/8-oz-cardboard-cups/' },
+      { label: '12 oz Cardboard Cups', href: '/product/12-oz-cardboard-cups/' },
+      { label: '16 oz Cardboard Cups', href: '/product/16-oz-cardboard-cups/' },
+      { label: '20 oz Cardboard Cups', href: '/product/20-oz-cardboard-cups/' },
+    ],
+  },
+  {
+    label: 'Printed Cups',
+    href: '/product-category/custom-printed-cups/',
+    children: [
+      { label: 'Custom Printed Cardboard Cups', href: '/product/custom-printed-cardboard-cups/' },
+      { label: 'Kraft Cardboard Cups', href: '/product/kraft-cardboard-cups/' },
+      { label: 'Black Cardboard Cups', href: '/product/black-cardboard-cups/' },
+      { label: 'Colored Cardboard Cups', href: '/product/colored-cardboard-cups/' },
+    ],
+  },
+  {
+    label: 'Food Cups',
+    href: '/product-category/food-cups/',
+    children: [
+      { label: 'Cardboard Ice Cream Cups', href: '/product/cardboard-ice-cream-cups/' },
+      { label: 'Ice Cream Cups With Lids', href: '/product/cardboard-ice-cream-cups-with-lids/' },
+      { label: 'Cardboard Portion Cups', href: '/product/cardboard-portion-cups/' },
+      { label: 'Cardboard Sauce Cups', href: '/product/cardboard-sauce-cups/' },
+      { label: 'Cardboard Dessert Cups', href: '/product/cardboard-dessert-cups/' },
+      { label: 'Cardboard Snack Cups', href: '/product/cardboard-snack-cups/' },
     ],
   },
   {
@@ -106,11 +144,13 @@ export const NAV: NavItem[] = [
     ],
   },
   {
-    label: 'Cup Sleeves',
+    label: 'Sleeves & Lids',
     href: '/product-category/cup-sleeves/',
     children: [
       { label: 'Cardboard Coffee Sleeves', href: '/product/cardboard-coffee-sleeves/' },
       { label: 'Cardboard Cup Sleeves', href: '/product/cardboard-cup-sleeves/' },
+      { label: 'Cardboard Cup Lids', href: '/product/cardboard-cup-lids/' },
+      { label: 'Cardboard Cup Carriers', href: '/product/cardboard-cup-carriers/' },
     ],
   },
   { label: 'Blog', href: '/blog/' },
@@ -133,7 +173,22 @@ export const NAV_FEATURE: Record<string, { image: string; alt: string; blurb: st
   '/product-category/cup-sleeves/': {
     image: '/wp-content/uploads/2025/12/Heat-Protection-Cup-Sleeve.jpg',
     alt: 'Printed kraft cup sleeve on a takeaway coffee cup',
-    blurb: 'Corrugated heat sleeves, printed with your brand.',
+    blurb: 'Heat sleeves, sip lids and 2- or 4-cup carriers, quoted with your cups.',
+  },
+  '/product-category/cup-sizes/': {
+    image: '/wp-content/uploads/2026/09/16-oz-cardboard-cups.jpg',
+    alt: 'Cardboard cups lined up from small to large',
+    blurb: 'Five standard capacities from 4 oz espresso to 20 oz cold drinks.',
+  },
+  '/product-category/custom-printed-cups/': {
+    image: '/wp-content/uploads/2026/09/custom-printed-cardboard-cups.jpg',
+    alt: 'Custom printed cardboard cups with brand artwork',
+    blurb: 'Your logo or full-color artwork on white, kraft, black or colored board.',
+  },
+  '/product-category/food-cups/': {
+    image: '/wp-content/uploads/2026/09/cardboard-snack-cups.jpg',
+    alt: 'Kraft cardboard snack cups filled with fries and fruit',
+    blurb: 'Ice cream, portion, sauce, dessert and snack cups on food-grade board.',
   },
 };
 
@@ -143,11 +198,11 @@ export const FOOTER = {
   products: [
     { label: 'All Products', href: '/shop/' },
     { label: 'Cup Types', href: '/product-category/cup-types/' },
-    { label: 'Cardboard Coffee Cups', href: '/product/cardboard-coffee-cups/' },
-    { label: 'Coffee Cups With Lids', href: '/product/cardboard-coffee-cups-with-lids/' },
-    { label: 'Corrugated Paper Cups', href: '/product/corrugated-paper-cups/' },
-    { label: 'Cup Sleeves', href: '/product-category/cup-sleeves/' },
+    { label: 'Cup Sizes', href: '/product-category/cup-sizes/' },
+    { label: 'Custom Printed Cups', href: '/product-category/custom-printed-cups/' },
+    { label: 'Food Cups', href: '/product-category/food-cups/' },
     { label: 'Baking Cups', href: '/product-category/baking-cups/' },
+    { label: 'Sleeves, Lids & Carriers', href: '/product-category/cup-sleeves/' },
   ],
   company: [
     { label: 'About Us', href: '/about-us/' },

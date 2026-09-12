@@ -51,7 +51,7 @@ const isCurrent = (href: string) =>
           NAV.map((item) => {
             const feature = NAV_FEATURE[item.href];
             return (
-              <li class={`nav__item${item.children ? ' nav__item--has-children' : ''}`}>
+              <li class={`nav__item${item.children ? ' nav__item--has-children' : ''}${item.children && item.children.length > 7 ? ' nav__item--wide' : ''}`}>
                 <a
                   class="nav__link"
                   href={item.href}
@@ -200,7 +200,7 @@ const isCurrent = (href: string) =>
     min-height: 80px;
   }
   .header__logo { display: inline-flex; flex: none; }
-  .header__logo :global(img) { width: 200px; max-width: 44vw; height: auto; }
+  .header__logo :global(img) { width: 176px; max-width: 44vw; height: auto; }
 
   .header__actions { display: flex; align-items: center; gap: 14px; flex: none; }
   .header__phone {
@@ -250,7 +250,7 @@ const isCurrent = (href: string) =>
   .nav__list {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 0;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -258,9 +258,9 @@ const isCurrent = (href: string) =>
   .nav__item { position: relative; margin: 0; display: flex; align-items: center; }
   .nav__link {
     display: inline-block;
-    padding: 10px 12px;
+    padding: 10px 7px;
     color: var(--ink);
-    font-size: 15px;
+    font-size: 13.5px;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
@@ -332,9 +332,9 @@ const isCurrent = (href: string) =>
   .submenu__all a { padding: 0; font-size: 14px; display: inline-flex; }
   .submenu__all a:hover { background: none; }
   /* Long lists (Cup Types has 13) flow into two columns. */
-  .nav__item--has-children:nth-child(2) .submenu { grid-template-columns: minmax(600px, 1fr) 220px; }
-  .nav__item--has-children:nth-child(2) .submenu__list { columns: 2; column-gap: 4px; }
-  .nav__item--has-children:nth-child(2) .submenu__all { column-span: all; }
+  .nav__item--wide .submenu { grid-template-columns: minmax(600px, 1fr) 220px; }
+  .nav__item--wide .submenu__list { columns: 2; column-gap: 4px; }
+  .nav__item--wide .submenu__all { column-span: all; }
 
   .submenu__feature {
     display: flex;
@@ -350,13 +350,16 @@ const isCurrent = (href: string) =>
   .submenu__feature-text { display: grid; gap: 2px; font-size: 13px; color: var(--muted); line-height: 1.4; }
   .submenu__feature-text strong { font-size: 14px; }
 
-  @media (hover: hover) and (min-width: 1025px) {
+  @media (hover: hover) and (min-width: 1301px) {
     .nav__item--has-children:hover .submenu { display: grid; }
   }
   .submenu[data-open] { display: grid; }
   .nav__mobile-contact { display: none; }
 
-  @media (max-width: 1024px) {
+  /* Nine menu items plus the phone block do not fit below ~1500px; the number
+     stays in the top bar and the mobile menu. */
+  .header__phone { display: none; }
+  @media (max-width: 1300px) {
     .header__toggle { display: block; }
     .header__phone { display: none; }
     .header__inner { gap: 12px; min-height: 68px; }
@@ -383,7 +386,7 @@ const isCurrent = (href: string) =>
     .nav__link { flex: 1; padding: 14px 0; border-radius: 0; font-size: 16px; }
     .nav__link:hover { background: none; }
     .nav__disclosure { width: 44px; height: 44px; margin: 0; }
-    .submenu, .nav__item--has-children:nth-child(2) .submenu {
+    .submenu, .nav__item--wide .submenu {
       position: static;
       order: 3;
       width: 100%;
@@ -397,8 +400,8 @@ const isCurrent = (href: string) =>
       margin-bottom: 8px;
       background: transparent;
     }
-    .submenu[data-open], .nav__item--has-children:nth-child(2) .submenu[data-open] { display: grid; }
-    .submenu__list, .nav__item--has-children:nth-child(2) .submenu__list { columns: 1; }
+    .submenu[data-open], .nav__item--wide .submenu[data-open] { display: grid; }
+    .submenu__list, .nav__item--wide .submenu__list { columns: 1; }
     .submenu__list a { white-space: normal; padding: 6px 8px 6px 4px; }
     .submenu__thumb { width: 40px; height: 40px; }
     .submenu__feature { display: none; }

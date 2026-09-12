@@ -58,14 +58,14 @@ export const BENEFITS = {
 export const RANGE = {
   h2: 'Our Cardboard Cup Range',
   slugs: [
-    'cardboard-muffin-cups',
-    'cardboard-cupcake-cups',
-    'cardboard-baking-cups',
+    'cardboard-coffee-cups',
+    'custom-printed-cardboard-cups',
+    '12-oz-cardboard-cups',
+    'double-wall-cardboard-cups',
+    'cardboard-cup-lids',
+    'cardboard-ice-cream-cups',
     'cardboard-cup-sleeves',
-    'cardboard-coffee-sleeves',
-    'christmas-cardboard-cups',
-    'white-cardboard-cups',
-    'corrugated-paper-cups',
+    'cardboard-baking-cups',
   ],
 };
 
