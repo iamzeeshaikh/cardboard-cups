@@ -6,6 +6,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Faq from '../../components/Faq.astro';
 import CtaSection from '../../components/CtaSection.astro';
 import AnswerBox from '../../components/AnswerBox.astro';
+import Configurator from '../../components/Configurator.astro';
 import products from '../../data/products.json';
 import categories from '../../data/categories.json';
 import imageManifest from '../../data/images.json';
@@ -31,6 +32,8 @@ const facts = F[product.slug];
 const bySlug = new Map(products.map((p) => [p.slug, p]));
 const category = categories.find((c) => c.slug === product.category);
 const related = product.related.map((s) => bySlug.get(s)!).filter(Boolean);
+// Configurator step one: this product first, then the rest of its category.
+const configProducts = [product, ...(category?.products ?? []).filter((s) => s !== product.slug).map((s) => bySlug.get(s)!).filter(Boolean)];
 
 const crumbs = [
   { label: 'Home', href: '/' },
@@ -80,6 +83,7 @@ const descriptionHtml = product.description
 const sections = [
   { id: 'overview', label: 'Overview' },
   ...(specs ? [{ id: 'specifications', label: 'Specifications' }] : []),
+  { id: 'configurator', label: 'Build a quote' },
   ...(product.faqs.length ? [{ id: 'faqs', label: 'FAQs' }] : []),
   ...(related.length ? [{ id: 'related', label: 'Related' }] : []),
 ];
@@ -237,6 +241,12 @@ const sections = [
       </div>
     </section>
   )}
+
+  <section class="section section--tight">
+    <div class="container">
+      <Configurator products={configProducts} current={product.slug} category={product.category} heading={`Build a quote for ${product.name.toLowerCase()}`} />
+    </div>
+  </section>
 
   {product.faqs.length > 0 && (
     <section id="faqs" class="section section--tight">

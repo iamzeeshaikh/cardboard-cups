@@ -7,6 +7,7 @@ import Faq from '../../components/Faq.astro';
 import CtaSection from '../../components/CtaSection.astro';
 import AnswerBox from '../../components/AnswerBox.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
+import Configurator from '../../components/Configurator.astro';
 import products from '../../data/products.json';
 import categories from '../../data/categories.json';
 import factsData from '../../data/content/products-facts.json';
@@ -132,6 +133,12 @@ const schema = [
       </div>
     </section>
   )}
+
+  <section class="section section--tight">
+    <div class="container">
+      <Configurator products={items} category={category.slug} heading={`Build a quote for ${category.name.toLowerCase()}`} />
+    </div>
+  </section>
 
   {content?.faqs?.length > 0 && (
     <section class="section section--tight">

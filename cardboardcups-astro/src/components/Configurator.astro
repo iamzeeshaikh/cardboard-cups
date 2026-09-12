@@ -1,0 +1,330 @@
+---
+/**
+ * Step-by-step quote configurator. Product-first: step one is a row of product
+ * photo cards (the current product preselected on product pages), then the
+ * category's option steps, then contact details. Everything is a real form,
+ * so without JavaScript it still posts to /api/quote/ as one long form.
+ *
+ * No pricing is shown or computed here — see src/data/configurator.ts.
+ */
+import SmartImage from './SmartImage.astro';
+import { stepsFor } from '../data/configurator';
+import { CONTACT } from '../data/site';
+
+type Product = { slug: string; name: string; url: string; category: string; images: { src: string; alt: string }[] };
+
+interface Props {
+  /** Products offered in step one, in display order. */
+  products: Product[];
+  /** Preselected product slug (product pages). */
+  current?: string;
+  /** Category slug that decides the option steps. */
+  category: string;
+  heading?: string;
+  lead?: string;
+}
+
+const { products, current, category, heading = 'Build your quote', lead = 'Pick the cup, choose the spec, tell us the quantity. A written quote comes back within 24 hours.' } = Astro.props;
+const steps = stepsFor(category);
+const selected = current ?? products[0]?.slug;
+const total = steps.length + 2; // product + options + contact
+const uid = `cfg-${category}`;
+---
+
+<section class="cfg" id="configurator" data-cfg data-total={total}>
+  <div class="cfg__head">
+    <p class="eyebrow">Quote configurator</p>
+    <h2>{heading}</h2>
+    <p class="cfg__lead">{lead}</p>
+  </div>
+
+  <div class="cfg__layout">
+    <form class="cfg__form" method="POST" action="/api/quote/" novalidate data-cfg-form>
+      <input type="hidden" name="source" value={Astro.url.pathname} />
+      <input type="hidden" name="product" value={products.find((p) => p.slug === selected)?.name ?? ''} data-cfg-product />
+      <div class="cfg__hp" aria-hidden="true">
+        <label for={`${uid}-company-url`}>Leave this field empty</label>
+        <input id={`${uid}-company-url`} name="company_url" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="cfg__progress" aria-hidden="true"><span class="cfg__bar" data-cfg-bar></span></div>
+      <p class="cfg__count"><span data-cfg-n>1</span> of {total}</p>
+
+      {/* Step 1: product */}
+      <fieldset class="cfg__step" data-cfg-step="product">
+        <legend class="cfg__q">Which product are you quoting?</legend>
+        <div class="cfg__products">
+          {products.map((p) => (
+            <label class="cfg__pcard">
+              <input type="radio" name="cfg_product" value={p.name} data-slug={p.slug} checked={p.slug === selected} />
+              <span class="cfg__pmedia">
+                {p.images[0] && <SmartImage src={p.images[0].src} alt={p.images[0].alt} sizes="160px" ratio="1/1" />}
+              </span>
+              <span class="cfg__pname">{p.name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      {/* Option steps */}
+      {steps.map((s) => (
+        <fieldset class="cfg__step" data-cfg-step={s.key} hidden>
+          <legend class="cfg__q">{s.question}</legend>
+          <div class="cfg__options">
+            {s.options.map((o, i) => (
+              <label class="cfg__opt">
+                <input type="radio" name={`cfg_${s.key}`} value={o.value} data-title={s.title} checked={i === 0} />
+                <span class="cfg__opt-label">{o.label}</span>
+                {o.hint && <span class="cfg__opt-hint">{o.hint}</span>}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+
+      {/* Contact step */}
+      <fieldset class="cfg__step cfg__step--contact" data-cfg-step="contact" hidden>
+        <legend class="cfg__q">Where should we send the quote?</legend>
+        <div class="cfg__grid">
+          <div class="field">
+            <label for={`${uid}-name`}>Name <span aria-hidden="true">*</span></label>
+            <input id={`${uid}-name`} name="name" type="text" required autocomplete="name" maxlength="120" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for={`${uid}-email`}>Email <span aria-hidden="true">*</span></label>
+            <input id={`${uid}-email`} name="email" type="email" required autocomplete="email" maxlength="180" placeholder="you@company.com" />
+          </div>
+          <div class="field">
+            <label for={`${uid}-phone`}>Phone</label>
+            <input id={`${uid}-phone`} name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Optional" />
+          </div>
+          <div class="field">
+            <label for={`${uid}-company`}>Business</label>
+            <input id={`${uid}-company`} name="company" type="text" maxlength="120" placeholder="Cafe, bakery, distributor…" />
+          </div>
+        </div>
+        <div class="field">
+          <label for={`${uid}-notes`}>Anything else?</label>
+          <textarea id={`${uid}-notes`} name="notes" rows="3" maxlength="2000" placeholder="Artwork details, delivery city, lids or sleeves needed, deadline…"></textarea>
+        </div>
+        {/* The composed specification goes out as the message body. */}
+        <textarea name="message" class="cfg__message" hidden data-cfg-message aria-hidden="true" tabindex="-1"></textarea>
+      </fieldset>
+
+      <div class="cfg__nav">
+        <button type="button" class="btn btn--outline" data-cfg-back hidden>Back</button>
+        <button type="button" class="btn btn--primary" data-cfg-next>Continue</button>
+        <button type="submit" class="btn btn--primary" data-cfg-send hidden>Request my quote</button>
+      </div>
+      <p class="cfg__status" data-cfg-status role="status" aria-live="polite"></p>
+      <p class="cfg__trust">No obligation · Free delivery in the USA · Custom printing from 100 units</p>
+    </form>
+
+    <aside class="cfg__summary" aria-label="Your specification">
+      <div class="cfg__sum-media" data-cfg-sum-image>
+        {products.find((p) => p.slug === selected)?.images[0] && (
+          <SmartImage src={products.find((p) => p.slug === selected)!.images[0].src} alt="" sizes="320px" ratio="1/1" />
+        )}
+      </div>
+      <h3>Your specification</h3>
+      <dl class="cfg__sum" data-cfg-summary>
+        <div><dt>Product</dt><dd data-cfg-sum="product">{products.find((p) => p.slug === selected)?.name}</dd></div>
+        {steps.map((s) => (
+          <div><dt>{s.title}</dt><dd data-cfg-sum={s.key}>—</dd></div>
+        ))}
+      </dl>
+      <p class="cfg__sum-note">No prices are shown here. Every quote is written for your exact size, print and quantity.</p>
+      <p class="cfg__sum-alt">Prefer to talk? <a href={CONTACT.phoneHref}>{CONTACT.phone}</a></p>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .cfg { padding: clamp(24px, 3vw, 36px); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .cfg__head { max-width: 680px; margin-bottom: 22px; }
+  .cfg__head h2 { margin-bottom: 8px; }
+  .cfg__lead { color: var(--muted); font-size: 16px; }
+  .cfg__layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(24px, 3vw, 40px); align-items: start; }
+
+  .cfg [hidden] { display: none !important; }
+  .cfg__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .cfg__progress { height: 4px; background: var(--cream-2); border-radius: 4px; overflow: hidden; }
+  .cfg__bar { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--kraft), var(--gold)); transition: width 0.3s var(--ease); }
+  .cfg__count { margin: 8px 0 18px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  .cfg__step { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .cfg__q { display: block; margin-bottom: 16px; font-family: var(--font-display); font-size: 24px; color: var(--ink); }
+
+  .cfg__products { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+  .cfg__pcard { position: relative; display: block; cursor: pointer; }
+  .cfg__pcard input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .cfg__pmedia { display: block; overflow: hidden; border-radius: 12px; border: 2px solid var(--line); background: var(--cream); transition: border-color 0.15s, transform 0.15s; }
+  .cfg__pmedia :global(img) { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; display: block; }
+  .cfg__pname { display: block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--ink-2); text-align: center; line-height: 1.3; }
+  .cfg__pcard:hover .cfg__pmedia { transform: translateY(-2px); border-color: var(--line-2); }
+  .cfg__pcard input:checked ~ .cfg__pmedia { border-color: var(--kraft); box-shadow: 0 0 0 3px var(--kraft-tint); }
+  .cfg__pcard input:checked ~ .cfg__pname { color: var(--kraft-deep); }
+  .cfg__pcard input:focus-visible ~ .cfg__pmedia { outline: 3px solid var(--kraft); outline-offset: 3px; }
+
+  .cfg__options { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .cfg__opt { position: relative; display: grid; gap: 3px; padding: 14px 16px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
+  .cfg__opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .cfg__opt-label { font-weight: 800; font-size: 15px; color: var(--ink); }
+  .cfg__opt-hint { font-size: 13px; color: var(--muted); }
+  .cfg__opt:hover { border-color: var(--line-2); }
+  .cfg__opt:has(input:checked) { border-color: var(--kraft); background: var(--kraft-tint); }
+  .cfg__opt:has(input:focus-visible) { outline: 3px solid var(--kraft); outline-offset: 2px; }
+
+  .cfg__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+  .cfg__message { display: none; }
+
+  .cfg__nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .cfg__nav .btn:focus-visible { outline: 3px solid var(--kraft); outline-offset: 3px; }
+  .cfg__status:empty { display: none; }
+  .cfg__status { margin: 14px 0 0; padding: 11px 13px; border-radius: 8px; font-size: 15px; font-weight: 600; }
+  .cfg__status[data-state='error'] { background: #fdecea; color: #8c1d18; border: 1px solid #f2b8b5; }
+  .cfg__status[data-state='ok'] { background: var(--sage-tint); color: #24503a; }
+  .cfg__trust { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
+
+  .cfg__summary { position: sticky; top: 100px; padding: 20px; background: var(--cream); border-radius: var(--radius); }
+  .cfg__sum-media { overflow: hidden; border-radius: 12px; background: var(--white); margin-bottom: 14px; }
+  .cfg__sum-media :global(img) { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; display: block; }
+  .cfg__summary h3 { font-size: 20px; margin-bottom: 10px; }
+  .cfg__sum { margin: 0; display: grid; gap: 6px; }
+  .cfg__sum > div { display: grid; grid-template-columns: 80px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .cfg__sum dt { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .cfg__sum dd { margin: 0; font-weight: 600; color: var(--ink); }
+  .cfg__sum-note { margin: 14px 0 0; font-size: 12px; color: var(--muted); }
+  .cfg__sum-alt { margin: 6px 0 0; font-size: 13px; }
+  .cfg__sum-alt a { font-weight: 800; color: var(--ink); text-decoration: none; }
+
+  @media (max-width: 900px) {
+    .cfg__layout { grid-template-columns: minmax(0, 1fr); }
+    .cfg__summary { position: static; }
+  }
+  @media (max-width: 520px) {
+    .cfg__grid { grid-template-columns: minmax(0, 1fr); }
+    .cfg__products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cfg__nav .btn { flex: 1; }
+  }
+
+  /* Without JavaScript every step shows at once and the form posts normally. */
+  :global(html.no-js) .cfg [hidden] { display: block !important; }
+  :global(html.no-js) .cfg__nav [data-cfg-next], :global(html.no-js) .cfg__nav [data-cfg-back] { display: none !important; }
+  :global(html.no-js) .cfg__nav [data-cfg-send] { display: inline-flex !important; }
+</style>
+
+<script>
+  const roots = document.querySelectorAll<HTMLElement>('[data-cfg]');
+  const thumbs = new Map<string, { src: string; srcset: string }>();
+
+  roots.forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-cfg-form]')!;
+    const steps = [...root.querySelectorAll<HTMLFieldSetElement>('[data-cfg-step]')];
+    const back = root.querySelector<HTMLButtonElement>('[data-cfg-back]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-cfg-next]')!;
+    const send = root.querySelector<HTMLButtonElement>('[data-cfg-send]')!;
+    const bar = root.querySelector<HTMLElement>('[data-cfg-bar]')!;
+    const count = root.querySelector<HTMLElement>('[data-cfg-n]')!;
+    const status = root.querySelector<HTMLElement>('[data-cfg-status]')!;
+    const productField = root.querySelector<HTMLInputElement>('[data-cfg-product]')!;
+    const message = root.querySelector<HTMLTextAreaElement>('[data-cfg-message]')!;
+    const sumImage = root.querySelector<HTMLElement>('[data-cfg-sum-image]')!;
+    let at = 0;
+
+    // Capture product thumbnails once so the summary image can swap.
+    root.querySelectorAll<HTMLInputElement>('input[name="cfg_product"]').forEach((input) => {
+      const img = input.parentElement?.querySelector('img');
+      const source = input.parentElement?.querySelector('source');
+      if (img) thumbs.set(input.value, { src: img.getAttribute('src') || '', srcset: source?.getAttribute('srcset') || '' });
+    });
+
+    const summarise = () => {
+      const lines: string[] = [];
+      const product = root.querySelector<HTMLInputElement>('input[name="cfg_product"]:checked');
+      if (product) {
+        productField.value = product.value;
+        const dd = root.querySelector<HTMLElement>('[data-cfg-sum="product"]');
+        if (dd) dd.textContent = product.value;
+        lines.push(`Product: ${product.value}`);
+        const thumb = thumbs.get(product.value);
+        const img = sumImage.querySelector('img');
+        const source = sumImage.querySelector('source');
+        if (thumb && img && img.getAttribute('src') !== thumb.src) {
+          if (source) source.setAttribute('srcset', thumb.srcset);
+          img.setAttribute('src', thumb.src);
+        }
+      }
+      steps.forEach((step) => {
+        const key = step.dataset.cfgStep!;
+        if (key === 'product' || key === 'contact') return;
+        const picked = step.querySelector<HTMLInputElement>('input:checked');
+        const dd = root.querySelector<HTMLElement>(`[data-cfg-sum="${key}"]`);
+        if (dd) dd.textContent = picked ? picked.value : '—';
+        if (picked) lines.push(`${picked.dataset.title ?? key}: ${picked.value}`);
+      });
+      const company = form.querySelector<HTMLInputElement>('input[name="company"]')?.value.trim();
+      const notes = form.querySelector<HTMLTextAreaElement>('textarea[name="notes"]')?.value.trim();
+      if (company) lines.push(`Business: ${company}`);
+      if (notes) lines.push('', `Notes: ${notes}`);
+      lines.push('', `Sent from the quote configurator on ${location.pathname}`);
+      message.value = lines.join('\n');
+    };
+
+    const show = () => {
+      at = Math.max(0, Math.min(at, steps.length - 1));
+      steps.forEach((s, i) => { s.hidden = i !== at; });
+      back.hidden = at === 0;
+      const last = at === steps.length - 1;
+      next.hidden = last;
+      send.hidden = !last;
+      bar.style.width = `${Math.round(((at + 1) / steps.length) * 100)}%`;
+      count.textContent = String(at + 1);
+      status.textContent = '';
+      status.removeAttribute('data-state');
+      if (at > 0) {
+        const top = root.getBoundingClientRect().top + window.scrollY - 110;
+        if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
+      }
+    };
+
+    form.addEventListener('change', summarise);
+    form.addEventListener('input', summarise);
+    next.addEventListener('click', () => { at += 1; show(); });
+    back.addEventListener('click', () => { at -= 1; show(); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      summarise();
+      const name = form.querySelector<HTMLInputElement>('input[name="name"]')!;
+      const email = form.querySelector<HTMLInputElement>('input[name="email"]')!;
+      if (name.value.trim().length < 2) { status.dataset.state = 'error'; status.textContent = 'Please enter your name.'; name.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { status.dataset.state = 'error'; status.textContent = 'Please enter a valid email address.'; email.focus(); return; }
+      send.disabled = true;
+      const label = send.textContent;
+      send.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/quote/', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          status.dataset.state = 'ok';
+          status.textContent = data.message || 'Thank you — your specification has been sent.';
+          window.location.assign(data.redirect || '/thank-you/');
+          return;
+        }
+        status.dataset.state = 'error';
+        status.textContent = data.message || 'Sorry, the request could not be sent. Please email info@cardboardcups.com.';
+      } catch {
+        status.dataset.state = 'error';
+        status.textContent = 'Network problem — please try again, or email info@cardboardcups.com.';
+      } finally {
+        send.disabled = false;
+        send.textContent = label;
+      }
+    });
+
+    summarise();
+    show();
+  });
+</script>

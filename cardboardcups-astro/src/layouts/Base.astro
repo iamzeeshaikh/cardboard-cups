@@ -26,10 +26,11 @@ const graphs = [organization(), website(), ...(schema ?? [])];
 ---
 
 <!doctype html>
-<html lang="en-US">
+<html lang="en-US" class="no-js">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
     <meta name="google-site-verification" content="nronfqfgFj3_Q4-CTyGna8CVTyah_n_VPODks18yIac" />
     <Seo
       title={title}
