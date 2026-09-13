@@ -1,5 +1,5 @@
 ---
-import { FOOTER, CONTACT, LOGO, SOCIAL, TOPBAR, CTA, WHATSAPP_HREF } from '../data/site';
+import { FOOTER, CONTACT, LOGO, SOCIAL, TOPBAR, WHATSAPP_HREF } from '../data/site';
 import SmartImage from './SmartImage.astro';
 
 /** Transparent PNG with a cream wordmark, made for the dark footer. */
@@ -7,17 +7,6 @@ const LOGO_LIGHT = '/wp-content/uploads/2026/09/cardboard-cups-logo-light.png';
 ---
 
 <footer class="footer">
-  <div class="container footer__cta">
-    <div>
-      <p class="eyebrow">Ready when you are</p>
-      <h2>Tell us the cup, the quantity and the print. We do the rest.</h2>
-    </div>
-    <div class="footer__cta-actions">
-      <a class="btn btn--primary btn--lg" href={CTA.quote.href}>{CTA.quote.label}</a>
-      <a class="btn btn--onDark btn--lg" href={CONTACT.phoneHref}>Call {CONTACT.phone}</a>
-    </div>
-  </div>
-
   <div class="container footer__grid">
     <div class="footer__brand">
       <a href="/" aria-label="Cardboard Cups — home" class="footer__logo">
@@ -87,24 +76,12 @@ const LOGO_LIGHT = '/wp-content/uploads/2026/09/cardboard-cups-logo-light.png';
   .footer { background: var(--espresso); color: #d9cec3; }
   .footer a { text-decoration: none; }
 
-  .footer__cta {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) auto;
-    align-items: center;
-    gap: 32px;
-    padding-block: clamp(48px, 6vw, 72px) clamp(40px, 5vw, 56px);
-    border-bottom: 1px solid rgb(255 255 255 / 10%);
-  }
-  .footer__cta h2 { color: var(--white); font-size: clamp(26px, 3vw, 38px); margin: 0; max-width: 20ch; }
-  .footer__cta .eyebrow { color: var(--gold); }
-  .footer__cta .eyebrow::before { background: var(--gold); }
-  .footer__cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
   .footer__grid {
     display: grid;
     grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
     gap: 40px;
-    padding-block: clamp(44px, 5vw, 64px);
+    padding-block: clamp(48px, 6vw, 72px) clamp(44px, 5vw, 64px);
   }
   .footer__logo { display: inline-block; }
   .footer__logo :global(img) { width: 200px; height: auto; display: block; }
@@ -151,11 +128,9 @@ const LOGO_LIGHT = '/wp-content/uploads/2026/09/cardboard-cups-logo-light.png';
   @media (max-width: 1024px) {
     .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; }
     .footer__brand { grid-column: 1 / -1; }
-    .footer__cta { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 600px) {
     .footer__grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
     .footer__bar-inner { flex-direction: column; text-align: center; }
-    .footer__cta-actions .btn { width: 100%; }
   }
 </style>
