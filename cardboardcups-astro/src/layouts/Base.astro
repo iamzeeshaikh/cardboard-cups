@@ -35,6 +35,7 @@ const graphs = [organization(), website(), ...(schema ?? [])];
     <!-- Google Analytics 4 -->
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-FQX0JY4K3V"></script>
     <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FQX0JY4K3V');</script>
+    <script is:inline defer src="/ga4-events.js"></script>
     <Seo
       title={title}
       description={description}
