@@ -11,6 +11,13 @@ import nodemailer from 'nodemailer';
 
 const LEAD_RECIPIENTS = ['shanimazhar82@gmail.com', 'dev@zeecustomboxes.com'] as const;
 
+/* The lead-intake script files a message under this site only when the message
+   itself names the site: a full "Submitted from: https://…" URL or the domain in
+   the subject. A bare path such as "/product/x/" names no site at all and
+   leaves the lead depending on the sender address alone. */
+const SITE_ORIGIN = 'https://cardboardcups.com';
+const SITE_HOST = 'cardboardcups.com';
+
 export const prerender = false;
 
 const MAX_UPLOAD = 8 * 1024 * 1024;
@@ -190,7 +197,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     ['Email', email],
     ['Phone', phone || '—'],
     ['Product', productName || '—'],
-    ['Submitted from', source || '/'],
+    ['Submitted from', `${SITE_ORIGIN}${source || '/'}`],
   ];
 
   try {
@@ -205,7 +212,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       to: [...LEAD_RECIPIENTS],
       replyTo: { name: headerSafe(name), address: email },
       subject: headerSafe(
-        productName ? `Quote request: ${productName}` : `Website inquiry from ${name}`,
+        productName ? `Quote request — ${productName} — ${SITE_HOST}` : `Website inquiry from ${name} — ${SITE_HOST}`,
       ),
       text: [...rows.map(([k, v]) => `${k}: ${v}`), '', 'Message:', message].join('\n'),
       html: [

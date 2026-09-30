@@ -132,6 +132,14 @@
     {
       "question": "What do you need from me to prepare a quote?",
       "answer": "<p>The cup type, the sizes you use, the quantity, whether you want single, double, or ripple wall, and plain or printed. Artwork can come later; a description of the design is enough for a first quote, which we return within 24 hours.</p>"
+    },
+    {
+      "question": "Do you supply sleeves, lids, and carriers as well as cups?",
+      "answer": "<p>Yes. Ribbed or corrugated sleeves, lids in sip, flat, or dome styles, and carriers for two or four drinks can all be added to a cup quote. We check that each accessory fits the cups you order, and the full order ships together in one delivery, free anywhere in the USA.</p>"
+    },
+    {
+      "question": "Do you make cups for food as well as drinks?",
+      "answer": "<p>Yes. Our food range covers ice cream, portion, sauce, dessert, and snack cups from 1 oz to 32 oz, plus soup cups for hot meals. For bakeries, freestanding baking cups go straight into the oven with the batter. Every food cup can be printed from 100 units, the same as our drink cups.</p>"
     }
   ],
   "cta": {

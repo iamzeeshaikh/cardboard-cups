@@ -1,4 +1,6 @@
 ---
+import { BLOG_POSTS } from '../../lib/blog';
+import { guidesForCategory } from '../../data/guides';
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import SmartImage from '../../components/SmartImage.astro';
@@ -34,6 +36,7 @@ const F = factsData as Facts;
 const C = catContent as Record<string, CatContent>;
 
 const { category } = Astro.props;
+const catGuides = guidesForCategory(category.slug).map((g) => BLOG_POSTS.find((b) => b.slug === g)).filter(Boolean);
 const content = C[category.slug];
 const bySlug = new Map(products.map((p) => [p.slug, p]));
 const items = category.products.map((s) => bySlug.get(s)!).filter(Boolean);
@@ -112,6 +115,9 @@ const schema = [
                 </li>
               ))}
             </ol>
+            {catGuides.map((g) => (
+              <p class="guide__more">Read the buyer’s guide: <a href={g!.url}>{g!.title}</a></p>
+            ))}
           </div>
         </div>
         <aside class="about__side">
@@ -185,6 +191,7 @@ const schema = [
   .guide__n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--kraft-tint); color: var(--kraft-deep); font-weight: 800; }
   .guide__list h3 { font-family: var(--font-body); font-size: 17px; margin-bottom: 4px; letter-spacing: 0; }
   .guide__list p { margin: 0; font-size: 15px; color: var(--body); }
+  .guide__more { margin: 20px 0 0; font-size: 15px; }
   .other { padding: 22px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
   .other h2 { font-size: 20px; margin-bottom: 12px; }
   .other ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }

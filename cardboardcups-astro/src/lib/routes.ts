@@ -26,6 +26,7 @@ export const BLOG_PAGES = [
   '/blog/how-to-order-custom-printed-cups-wholesale/',
   '/blog/cardboard-cups-with-lids-for-takeaway-service/',
   '/blog/single-wall-and-corrugated-cardboard-cups-compared/',
+  '/blog/cardboard-vs-paper-cups/',
 ];
 
 /**

@@ -13,6 +13,8 @@ import imageManifest from '../../data/images.json';
 import factsData from '../../data/content/products-facts.json';
 import { CTA, PRICE_FROM, CONTACT, TOPBAR } from '../../data/site';
 import { breadcrumbs, faqPage, product as productSchema } from '../../lib/schema';
+import { BLOG_POSTS } from '../../lib/blog';
+import { guidesForProduct } from '../../data/guides';
 
 export function getStaticPaths() {
   return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
@@ -32,6 +34,7 @@ const facts = F[product.slug];
 const bySlug = new Map(products.map((p) => [p.slug, p]));
 const category = categories.find((c) => c.slug === product.category);
 const related = product.related.map((s) => bySlug.get(s)!).filter(Boolean);
+const guides = guidesForProduct(product.slug).map((g) => BLOG_POSTS.find((b) => b.slug === g)).filter(Boolean);
 // Configurator step one: this product first, then the rest of its category.
 const configProducts = [product, ...(category?.products ?? []).filter((s) => s !== product.slug).map((s) => bySlug.get(s)!).filter(Boolean)];
 
@@ -205,6 +208,14 @@ const sections = [
           <p>Tell us the drink, the volume and the artwork. We come back with size, wall, lining and print recommendations in writing.</p>
           <a class="btn btn--dark btn--block" href={`${CTA.quote.href}?product=${encodeURIComponent(product.name)}`}>Request specification</a>
         </div>
+        {guides.length > 0 && (
+          <div class="side-card side-card--plain">
+            <h2>Buyer’s guide</h2>
+            <ul class="side-links">
+              {guides.map((g) => <li><a href={g!.url}>{g!.title}</a></li>)}
+            </ul>
+          </div>
+        )}
         {category && (
           <div class="side-card side-card--plain">
             <h2>More in {category.name}</h2>
