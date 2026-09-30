@@ -3,8 +3,8 @@ title: "Cardboard Cups vs Paper Cups: Is There Any Difference?"
 metaTitle: "Cardboard vs Paper Cups — What the Names Actually Mean"
 metaDescription: "Cardboard cup, paper cup, carton cup, corrugated cup. What each name means, how the board and lining differ, and which cup to order for hot, cold and food service."
 date: '2026-09-30'
-image: /wp-content/uploads/2026/09/eco-friendly-cardboard-cups.jpg
-imageAlt: "Plain kraft cardboard cups stacked beside a takeaway coffee"
+image: /wp-content/uploads/2026/09/cardboard-vs-paper-cups.jpg
+imageAlt: "Illustration of a white cup, a kraft cup and a sleeved cup standing side by side"
 ---
 
 # Cardboard Cups vs Paper Cups: Is There Any Difference?

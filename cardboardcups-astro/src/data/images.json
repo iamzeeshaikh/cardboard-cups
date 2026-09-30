@@ -3583,6 +3583,28 @@
    }
   ]
  },
+ "/wp-content/uploads/2026/09/cardboard-vs-paper-cups.jpg": {
+  "width": 1280,
+  "height": 720,
+  "srcset": [
+   {
+    "url": "/wp-content/uploads/2026/09/cardboard-vs-paper-cups-400w.webp",
+    "w": 400
+   },
+   {
+    "url": "/wp-content/uploads/2026/09/cardboard-vs-paper-cups-640w.webp",
+    "w": 640
+   },
+   {
+    "url": "/wp-content/uploads/2026/09/cardboard-vs-paper-cups-960w.webp",
+    "w": 960
+   },
+   {
+    "url": "/wp-content/uploads/2026/09/cardboard-vs-paper-cups-1280w.webp",
+    "w": 1280
+   }
+  ]
+ },
  "/wp-content/uploads/2026/09/colored-cardboard-cups-bulk.jpg": {
   "width": 1080,
   "height": 1080,
