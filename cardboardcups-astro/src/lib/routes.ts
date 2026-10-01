@@ -27,6 +27,11 @@ export const BLOG_PAGES = [
   '/blog/cardboard-cups-with-lids-for-takeaway-service/',
   '/blog/single-wall-and-corrugated-cardboard-cups-compared/',
   '/blog/cardboard-vs-paper-cups/',
+  '/blog/are-cardboard-cups-recyclable-or-compostable/',
+  '/blog/are-paper-cups-lined-with-plastic/',
+  '/blog/can-cardboard-cups-go-in-the-microwave/',
+  '/blog/how-cardboard-cups-are-made-and-printed/',
+  '/blog/how-many-cups-in-a-sleeve-and-case/',
 ];
 
 /**

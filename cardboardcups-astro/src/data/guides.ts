@@ -37,6 +37,31 @@ export const GUIDES: { slug: string; products: string[]; categories: string[] }[
     products: ['cardboard-coffee-cups', 'disposable-cardboard-cups', 'eco-friendly-cardboard-cups', 'white-cardboard-cups', 'cardboard-tea-cups'],
     categories: [],
   },
+  {
+    slug: 'are-cardboard-cups-recyclable-or-compostable',
+    products: ['eco-friendly-cardboard-cups', 'kraft-cardboard-cups', 'cardboard-cold-drink-cups'],
+    categories: [],
+  },
+  {
+    slug: 'are-paper-cups-lined-with-plastic',
+    products: ['cardboard-cups-for-hot-drinks', 'cardboard-hot-chocolate-cups', 'cardboard-cups-for-food'],
+    categories: [],
+  },
+  {
+    slug: 'can-cardboard-cups-go-in-the-microwave',
+    products: ['cardboard-mugs', 'cardboard-cups-with-handles', 'cardboard-baking-cups', 'cardboard-snack-cups'],
+    categories: ['baking-cups'],
+  },
+  {
+    slug: 'how-cardboard-cups-are-made-and-printed',
+    products: ['white-cardboard-cups', 'colored-cardboard-cups', 'single-wall-cardboard-cups'],
+    categories: ['custom-printed-cups'],
+  },
+  {
+    slug: 'how-many-cups-in-a-sleeve-and-case',
+    products: ['disposable-cardboard-cups', '12-oz-cardboard-cups', '16-oz-cardboard-cups', 'cardboard-cup-sleeves'],
+    categories: ['cup-sizes'],
+  },
 ];
 
 export const guidesForProduct = (slug: string) => GUIDES.filter((g) => g.products.includes(slug)).map((g) => g.slug);
