@@ -40,7 +40,9 @@ const HERO_IMG_3 = '/wp-content/uploads/2025/12/Heat-Protection-Cup-Sleeve.jpg';
   schema={schema}
 >
   <Fragment slot="head">
-    <link rel="preload" as="image" href="/wp-content/uploads/2025/12/Cardboard-Coffee-Cups-640w.webp" media="(max-width: 767px)" fetchpriority="high" />
+    <!-- No phone preload: below 768px the hero image starts under the fold (measured
+         at 390x844: image top 955px) and the LCP is the hero paragraph, so a
+         high-priority image request only competes with the fonts. -->
     <link rel="preload" as="image" href="/wp-content/uploads/2025/12/Cardboard-Coffee-Cups-960w.webp" media="(min-width: 768px)" fetchpriority="high" />
   </Fragment>
 
