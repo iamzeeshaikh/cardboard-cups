@@ -16,6 +16,7 @@ const { INDEXABLE, REDIRECTS, NOINDEX_PAGES } = await import('../src/lib/routes.
 const { PRICE_FROM } = await import('../src/data/site.ts');
 const products = JSON.parse(await readFile(path.join(ROOT, 'src/data/products.json'), 'utf8'));
 const categories = JSON.parse(await readFile(path.join(ROOT, 'src/data/categories.json'), 'utf8'));
+const LEGACY_RATINGS = JSON.parse(await readFile(path.join(ROOT, 'src/data/legacy-ratings.json'), 'utf8'));
 
 const results = [];
 const check = (name, ok, detail = '') =>
@@ -210,8 +211,18 @@ for (const [url, { html }] of pages) {
     for (const n of nodes) {
       types.push(n['@type']);
       const text = JSON.stringify(n);
-      for (const banned of ['aggregateRating', '"review"', 'ratingValue', 'reviewCount']) {
-        if (text.includes(banned)) schemaProblems.push(`${url} schema contains ${banned}`);
+      // Ratings are allowed only where the old WordPress page had one
+      // (src/data/legacy-ratings.json), and must match that data exactly.
+      const legacy = LEGACY_RATINGS[new URL(url, SITE).pathname];
+      if (legacy && n['@type'] === 'Product') {
+        if (JSON.stringify(n.aggregateRating) !== JSON.stringify(legacy.aggregateRating)
+          || JSON.stringify(n.review) !== JSON.stringify(legacy.review)) {
+          schemaProblems.push(`${url} restored rating does not match legacy-ratings.json`);
+        }
+      } else {
+        for (const banned of ['aggregateRating', '"review"', 'ratingValue', 'reviewCount']) {
+          if (text.includes(banned)) schemaProblems.push(`${url} schema contains ${banned}`);
+        }
       }
       // The Offer carries the site-wide "Starting from" price rendered on every
       // product page (src/data/site.ts PRICE_FROM); anything else is invented.

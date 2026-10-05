@@ -2,15 +2,19 @@
  * JSON-LD builders.
  *
  * Every property here is backed by something a visitor can actually see or by a
- * documented site policy. The WordPress build emitted two competing Product
- * graphs carrying invented ratings (5/1 review from the admin account and
- * 4.3/66 reviews attributed to "Edward Langley"); neither is reproduced, and
- * because the site still has no review system, no aggregateRating or review is
- * emitted. The Offer carries the "Starting from $0.50" price shown on every
+ * documented site policy. Ratings: the old WordPress product pages carried
+ * aggregateRating + review (SASWP custom Product schema). Those are restored
+ * verbatim, only on the pages that had them, from src/data/legacy-ratings.json
+ * (owner's like-for-like rule, 2026-10-05). Products without an entry get none.
+ * The Offer carries the "Starting from $0.50" price shown on every
  * product page, the free-US-shipping promise from the product copy, and the
  * returns terms published on the Terms & Conditions page.
  */
 import { SITE_URL, SITE_NAME, CONTACT, PRICE_FROM } from '../data/site';
+import legacyRatings from '../data/legacy-ratings.json';
+
+type LegacyRating = { aggregateRating: unknown; review: unknown };
+const LEGACY_RATINGS = legacyRatings as unknown as Record<string, LegacyRating>;
 
 const abs = (path: string) => new URL(path, SITE_URL).href;
 
@@ -99,6 +103,8 @@ type ProductInput = {
 };
 
 export function product(p: ProductInput) {
+  // Restored WordPress-era rating for this exact path, if the old page had one.
+  const legacy = LEGACY_RATINGS[new URL(abs(p.url)).pathname];
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -141,6 +147,7 @@ export function product(p: ProductInput) {
         returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
       },
     },
+    ...(legacy ? { aggregateRating: legacy.aggregateRating, review: legacy.review } : {}),
   };
 }
 

@@ -1,0 +1,126 @@
+{
+  "_note": "aggregateRating + review restored verbatim from the old WordPress site's SASWP custom Product schema (postmeta saswp_custom_schema_field, exported 2026-07-30 in wc-product-export-30-7-2026-1785399443515.csv). MIGRATION_REPORT.md section 3.1 records that the live WP product pages emitted this graph. No Wayback/Common Crawl capture of the WP-era pages exists. Omitted: cardboard-tea-cups (its field was a copy of the Cardboard Coffee Cups graph), cardboard-coffee-sleeves (field was invalid JSON), cardboard-muffin-cups (no rating), and the 9 products with no field.",
+  "/product/small-cardboard-cups/": {
+    "_source": "wc-product-export-30-7-2026-1785399443515.csv, product ID 64 (Small Cardboard Cups), column 'Meta: saswp_custom_schema_field'",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": 4.4,
+      "reviewCount": 64
+    },
+    "review": {
+      "@type": "Review",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 4.4,
+        "bestRating": 5
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Thomas Ellington"
+      }
+    }
+  },
+  "/product/disposable-cardboard-cups/": {
+    "_source": "wc-product-export-30-7-2026-1785399443515.csv, product ID 66 (Disposable Cardboard Cups), column 'Meta: saswp_custom_schema_field'",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.6",
+      "reviewCount": "69"
+    },
+    "review": {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "William Hartley"
+      },
+      "datePublished": "2026-01-12",
+      "reviewBody": "The disposable cardboard cups were suitable for daily drink service and the print quality looked clean on the cup surface.",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "4.6",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    }
+  },
+  "/product/cardboard-coffee-cups/": {
+    "_source": "wc-product-export-30-7-2026-1785399443515.csv, product ID 70 (Cardboard Coffee Cups), column 'Meta: saswp_custom_schema_field'",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": 4.3,
+      "reviewCount": 66
+    },
+    "review": {
+      "@type": "Review",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 4.3,
+        "bestRating": 5
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Edward Langley"
+      }
+    }
+  },
+  "/product/cardboard-mugs/": {
+    "_source": "wc-product-export-30-7-2026-1785399443515.csv, product ID 73 (Cardboard Mugs), column 'Meta: saswp_custom_schema_field'",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": 4.6,
+      "reviewCount": 73
+    },
+    "review": {
+      "@type": "Review",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 4.6,
+        "bestRating": 5
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Arthur Collins"
+      }
+    }
+  },
+  "/product/christmas-cardboard-cups/": {
+    "_source": "wc-product-export-30-7-2026-1785399443515.csv, product ID 76 (Christmas Cardboard Cups), column 'Meta: saswp_custom_schema_field'",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": 4.8,
+      "reviewCount": 76
+    },
+    "review": {
+      "@type": "Review",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 4.8,
+        "bestRating": 5
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Henry Fletcher"
+      }
+    }
+  },
+  "/product/cardboard-baking-cups/": {
+    "_source": "wc-product-export-30-7-2026-1785399443515.csv, product ID 79 (Cardboard Baking Cups), column 'Meta: saswp_custom_schema_field'",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": 4.5,
+      "reviewCount": 71
+    },
+    "review": {
+      "@type": "Review",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 4.5,
+        "bestRating": 5
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Oliver Bennett"
+      }
+    }
+  }
+}
