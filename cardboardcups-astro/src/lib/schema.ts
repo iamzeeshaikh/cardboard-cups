@@ -2,10 +2,10 @@
  * JSON-LD builders.
  *
  * Every property here is backed by something a visitor can actually see or by a
- * documented site policy. Ratings: the old WordPress product pages carried
- * aggregateRating + review (SASWP custom Product schema). Those are restored
- * verbatim, only on the pages that had them, from src/data/legacy-ratings.json
- * (owner's like-for-like rule, 2026-10-05). Products without an entry get none.
+ * documented site policy. Ratings: the old WordPress product pages and category
+ * archives printed aggregateRating + review. Those are restored verbatim, only
+ * on the paths that had them, from src/data/legacy-ratings.json (owner's
+ * like-for-like rule, 2026-10-05/07). Paths without an entry get none.
  * The Offer carries the "Starting from $0.50" price shown on every
  * product page, the free-US-shipping promise from the product copy, and the
  * returns terms published on the Terms & Conditions page.
@@ -14,7 +14,12 @@ import { SITE_URL, SITE_NAME, CONTACT, PRICE_FROM } from '../data/site';
 import legacyRatings from '../data/legacy-ratings.json';
 
 type LegacyRating = { aggregateRating: unknown; review: unknown };
-const LEGACY_RATINGS = legacyRatings as unknown as Record<string, LegacyRating>;
+const LEGACY = legacyRatings as unknown as {
+  products: Record<string, LegacyRating>;
+  listings: Record<string, { items: Record<string, Record<string, unknown>> }>;
+};
+const LEGACY_RATINGS = LEGACY.products;
+const LEGACY_LISTINGS = LEGACY.listings;
 
 const abs = (path: string) => new URL(path, SITE_URL).href;
 
@@ -214,12 +219,17 @@ export function collectionPage(input: {
       '@type': 'ItemList',
       name: input.name,
       numberOfItems: input.items.length,
-      itemListElement: input.items.map((it, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        name: it.name,
-        url: abs(it.url),
-      })),
+      itemListElement: input.items.map((it, i) => {
+        // Rated Product item the old WordPress archive listed for this product.
+        const legacy = LEGACY_LISTINGS[new URL(abs(input.url)).pathname]?.items[new URL(abs(it.url)).pathname];
+        return {
+          '@type': 'ListItem',
+          position: i + 1,
+          name: it.name,
+          url: abs(it.url),
+          ...(legacy ? { item: legacy } : {}),
+        };
+      }),
     },
   };
 }

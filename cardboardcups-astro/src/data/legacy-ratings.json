@@ -1,125 +1,1196 @@
 {
-  "_note": "aggregateRating + review restored verbatim from the old WordPress site's SASWP custom Product schema (postmeta saswp_custom_schema_field, exported 2026-07-30 in wc-product-export-30-7-2026-1785399443515.csv). MIGRATION_REPORT.md section 3.1 records that the live WP product pages emitted this graph. No Wayback/Common Crawl capture of the WP-era pages exists. Omitted: cardboard-tea-cups (its field was a copy of the Cardboard Coffee Cups graph), cardboard-coffee-sleeves (field was invalid JSON), cardboard-muffin-cups (no rating), and the 9 products with no field.",
-  "/product/small-cardboard-cups/": {
-    "_source": "wc-product-export-30-7-2026-1785399443515.csv, product ID 64 (Small Cardboard Cups), column 'Meta: saswp_custom_schema_field'",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": 4.4,
-      "reviewCount": 64
-    },
-    "review": {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": 4.4,
-        "bestRating": 5
+  "_note": "Ratings the old WordPress site printed, restored verbatim on the same paths (owner's like-for-like rule, 2026-10-05/07). products: merged into the page's Product node. listings: the rated Product items the old category ItemList carried, attached to the matching ListItem (offers dropped: listing shows no price; image entries limited to files that still exist). Any path not listed here never had a rating and gets none.",
+  "products": {
+    "/product/cardboard-baking-cups/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__cardboard-baking-cups.html: first ld+json block (WooCommerce/SASWP default Product graph); second review from block 2 of the same page (= wc-product-export-30-7-2026-1785399443515.csv, product ID 79 (Cardboard Baking Cups), column 'Meta: saswp_custom_schema_field')",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
       },
-      "author": {
-        "@type": "Person",
-        "name": "Thomas Ellington"
-      }
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:56+00:00",
+          "description": "Cardboard baking cups for cupcakes, muffins, brownies, and desserts. Get custom design, custom quote, size options, and free delivery in USA.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        },
+        {
+          "@type": "Review",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": 4.5,
+            "bestRating": 5
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Oliver Bennett"
+          }
+        }
+      ],
+      "_note": "The old page printed two Product graphs. The second (SASWP custom field, restored in a791282) carried aggregateRating {\"@type\": \"AggregateRating\", \"ratingValue\": 4.5, \"reviewCount\": 71}, which conflicts with the first; one Product node can hold one aggregateRating, so the first graph's aggregateRating is kept and the second graph's review is kept alongside the first's."
+    },
+    "/product/cardboard-coffee-cups-with-lids/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__cardboard-coffee-cups-with-lids.html: first ld+json block (WooCommerce/SASWP default Product graph)",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:55+00:00",
+          "description": "Cardboard coffee cups with lids for hot drinks. Food safe board, secure lid fit, lining options, custom printing cardboard Cups today.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        }
+      ]
+    },
+    "/product/cardboard-coffee-cups/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__cardboard-coffee-cups.html: first ld+json block (WooCommerce/SASWP default Product graph); second review from block 2 of the same page (= wc-product-export-30-7-2026-1785399443515.csv, product ID 70 (Cardboard Coffee Cups), column 'Meta: saswp_custom_schema_field')",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:55+00:00",
+          "description": "Cardboard coffee cups for hot drinks, cafes, offices, and takeaway service with custom design, custom quote, print options, and free delivery in USA.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        },
+        {
+          "@type": "Review",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": 4.3,
+            "bestRating": 5
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Edward Langley"
+          }
+        }
+      ],
+      "_note": "The old page printed two Product graphs. The second (SASWP custom field, restored in a791282) carried aggregateRating {\"@type\": \"AggregateRating\", \"ratingValue\": 4.3, \"reviewCount\": 66}, which conflicts with the first; one Product node can hold one aggregateRating, so the first graph's aggregateRating is kept and the second graph's review is kept alongside the first's."
+    },
+    "/product/cardboard-coffee-sleeves/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__cardboard-coffee-sleeves.html: first ld+json block (WooCommerce/SASWP default Product graph)",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:56+00:00",
+          "description": "Cardboard coffee sleeves for hot cups with better grip, heat comfort, custom design, custom quote, print options, and free delivery in USA.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        }
+      ]
+    },
+    "/product/cardboard-cup-sleeves/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__cardboard-cup-sleeves.html: first ld+json block (WooCommerce/SASWP default Product graph)",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:56+00:00",
+          "description": "Hot drink cup sleeves made from sturdy paperboard to support grip and comfort in hand. Print options at Cardboard Cups with free delivery and custom design.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        }
+      ]
+    },
+    "/product/cardboard-cupcake-cups/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__cardboard-cupcake-cups.html: first ld+json block (WooCommerce/SASWP default Product graph)",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:56+00:00",
+          "description": "Cardboard cupcake cups made with food contact paperboard for baking and clean presentation, with size options and print support from Cardboard Cups.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        }
+      ]
+    },
+    "/product/cardboard-cups-for-food/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__cardboard-cups-for-food.html: first ld+json block (WooCommerce/SASWP default Product graph)",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:55+00:00",
+          "description": "Cardboard Cups For Food designed for safe serving of snacks and meals. Includes free delivery, custom quote, and custom design.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        }
+      ]
+    },
+    "/product/cardboard-cups-for-hot-drinks/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__cardboard-cups-for-hot-drinks.html: first ld+json block (WooCommerce/SASWP default Product graph)",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:55+00:00",
+          "description": "Cardboard cups for hot drinks to go in sizes with food safe board, heat-safe linings and print options for cafés and shops.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        }
+      ]
+    },
+    "/product/cardboard-milkshake-cups/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__cardboard-milkshake-cups.html: first ld+json block (WooCommerce/SASWP default Product graph)",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:55+00:00",
+          "description": "Cardboard milkshake cups for thick cold drinks with moisture barrier options, stable rims, and lid and straw fit standards for takeaway use.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        }
+      ]
+    },
+    "/product/cardboard-muffin-cups/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__cardboard-muffin-cups.html: first ld+json block (WooCommerce/SASWP default Product graph)",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:56+00:00",
+          "description": "Cardboard Muffin Cups for safe baking and neat display. Get custom design, custom quote, food safe material, and free delivery in USA.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        }
+      ]
+    },
+    "/product/cardboard-mugs/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__cardboard-mugs.html: first ld+json block (WooCommerce/SASWP default Product graph); second review from block 2 of the same page (= wc-product-export-30-7-2026-1785399443515.csv, product ID 73 (Cardboard Mugs), column 'Meta: saswp_custom_schema_field')",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:55+00:00",
+          "description": "Cardboard mugs for coffee, tea, events, and takeaway service. Get custom design, custom quote, print options, and free delivery in USA.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        },
+        {
+          "@type": "Review",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": 4.6,
+            "bestRating": 5
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Arthur Collins"
+          }
+        }
+      ],
+      "_note": "The old page printed two Product graphs. The second (SASWP custom field, restored in a791282) carried aggregateRating {\"@type\": \"AggregateRating\", \"ratingValue\": 4.6, \"reviewCount\": 73}, which conflicts with the first; one Product node can hold one aggregateRating, so the first graph's aggregateRating is kept and the second graph's review is kept alongside the first's."
+    },
+    "/product/cardboard-soup-cups/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__cardboard-soup-cups.html: first ld+json block (WooCommerce/SASWP default Product graph)",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:55+00:00",
+          "description": "Cardboard Soup Cups for takeaway and dine in use, built to handle heat and liquids. Get free delivery, custom quote, and custom design options.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        }
+      ]
+    },
+    "/product/cardboard-tea-cups/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__cardboard-tea-cups.html: first ld+json block (WooCommerce/SASWP default Product graph)",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:55+00:00",
+          "description": "Cardboard tea cups for black tea, herbal tea, milk tea, cafes, events, and takeaway service with custom design, custom quote, and free delivery in USA.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        }
+      ]
+    },
+    "/product/christmas-cardboard-cups/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__christmas-cardboard-cups.html: first ld+json block (WooCommerce/SASWP default Product graph); second review from block 2 of the same page (= wc-product-export-30-7-2026-1785399443515.csv, product ID 76 (Christmas Cardboard Cups), column 'Meta: saswp_custom_schema_field')",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:55+00:00",
+          "description": "Christmas cardboard cups for hot drinks, cafes, events, and takeaway service with custom design, custom quote, festive print, and free delivery in USA.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        },
+        {
+          "@type": "Review",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": 4.8,
+            "bestRating": 5
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Henry Fletcher"
+          }
+        }
+      ],
+      "_note": "The old page printed two Product graphs. The second (SASWP custom field, restored in a791282) carried aggregateRating {\"@type\": \"AggregateRating\", \"ratingValue\": 4.8, \"reviewCount\": 76}, which conflicts with the first; one Product node can hold one aggregateRating, so the first graph's aggregateRating is kept and the second graph's review is kept alongside the first's."
+    },
+    "/product/corrugated-paper-cups/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__corrugated-paper-cups.html: first ld+json block (WooCommerce/SASWP default Product graph)",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:55+00:00",
+          "description": "Corrugated paper cups with improved grip and reduced heat feel, built with strong rim forming for hot beverage service at Cardboard Cups.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        }
+      ]
+    },
+    "/product/disposable-cardboard-cups/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__disposable-cardboard-cups.html: first ld+json block (WooCommerce/SASWP default Product graph); second review from block 2 of the same page (= wc-product-export-30-7-2026-1785399443515.csv, product ID 66 (Disposable Cardboard Cups), column 'Meta: saswp_custom_schema_field')",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:55+00:00",
+          "description": "Disposable cardboard cups for water, juice, coffee, tea, samples, and events with custom design, custom quote, print options, and free delivery in USA.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "William Hartley"
+          },
+          "datePublished": "2026-01-12",
+          "reviewBody": "The disposable cardboard cups were suitable for daily drink service and the print quality looked clean on the cup surface.",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "4.6",
+            "bestRating": "5",
+            "worstRating": "1"
+          }
+        }
+      ],
+      "_note": "The old page printed two Product graphs. The second (SASWP custom field, restored in a791282) carried aggregateRating {\"@type\": \"AggregateRating\", \"ratingValue\": \"4.6\", \"reviewCount\": \"69\"}, which conflicts with the first; one Product node can hold one aggregateRating, so the first graph's aggregateRating is kept and the second graph's review is kept alongside the first's."
+    },
+    "/product/small-cardboard-cups/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__small-cardboard-cups.html: first ld+json block (WooCommerce/SASWP default Product graph); second review from block 2 of the same page (= wc-product-export-30-7-2026-1785399443515.csv, product ID 64 (Small Cardboard Cups), column 'Meta: saswp_custom_schema_field')",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:54+00:00",
+          "description": "Small cardboard cups for espresso, samples, water, sauces, and events. Get custom design, custom quote, print options, and free delivery in USA.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        },
+        {
+          "@type": "Review",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": 4.4,
+            "bestRating": 5
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Thomas Ellington"
+          }
+        }
+      ],
+      "_note": "The old page printed two Product graphs. The second (SASWP custom field, restored in a791282) carried aggregateRating {\"@type\": \"AggregateRating\", \"ratingValue\": 4.4, \"reviewCount\": 64}, which conflicts with the first; one Product node can hold one aggregateRating, so the first graph's aggregateRating is kept and the second graph's review is kept alongside the first's."
+    },
+    "/product/white-cardboard-cups/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product__white-cardboard-cups.html: first ld+json block (WooCommerce/SASWP default Product graph)",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 1
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "webmaster"
+          },
+          "datePublished": "2025-12-30T05:44:55+00:00",
+          "description": "White cardboard cups made with food contact paperboard and a smooth print surface, supported by inner barrier lining and strong rim forming for hot drinks.",
+          "reviewRating": {
+            "@type": "Rating",
+            "bestRating": "5",
+            "ratingValue": "5",
+            "worstRating": "1"
+          }
+        }
+      ]
     }
   },
-  "/product/disposable-cardboard-cups/": {
-    "_source": "wc-product-export-30-7-2026-1785399443515.csv, product ID 66 (Disposable Cardboard Cups), column 'Meta: saswp_custom_schema_field'",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.6",
-      "reviewCount": "69"
-    },
-    "review": {
-      "@type": "Review",
-      "author": {
-        "@type": "Person",
-        "name": "William Hartley"
-      },
-      "datePublished": "2026-01-12",
-      "reviewBody": "The disposable cardboard cups were suitable for daily drink service and the print quality looked clean on the cup surface.",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "4.6",
-        "bestRating": "5",
-        "worstRating": "1"
+  "listings": {
+    "/product-category/baking-cups/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product-category__baking-cups.html: ItemList block (page 1 of the archive)",
+      "items": {
+        "/product/cardboard-baking-cups/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/baking-cups/#product_1",
+          "name": "Cardboard Baking Cups",
+          "sku": "CC-BC-001",
+          "description": "Cardboard baking cups for cupcakes, muffins, brownies, and desserts. Get custom design, custom quote, size options, and free delivery in USA.",
+          "mpn": "79",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:56+00:00",
+              "description": "Cardboard baking cups for cupcakes, muffins, brownies, and desserts. Get custom design, custom quote, size options, and free delivery in USA.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/Wholesale-Baking-Cups.jpg",
+              "width": "1080",
+              "height": "1080"
+            }
+          ]
+        },
+        "/product/cardboard-cupcake-cups/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/baking-cups/#product_2",
+          "name": "Cardboard Cupcake Cups",
+          "sku": "CC-BC-002",
+          "description": "Cardboard cupcake cups made with food contact paperboard for baking and clean presentation, with size options and print support from Cardboard Cups.",
+          "mpn": "80",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:56+00:00",
+              "description": "Cardboard cupcake cups made with food contact paperboard for baking and clean presentation, with size options and print support from Cardboard Cups.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/Muffin-Tray-Cupcake-Cups.jpg",
+              "width": "1080",
+              "height": "1080",
+              "caption": "Muffin Tray Cupcake Cups"
+            }
+          ]
+        },
+        "/product/cardboard-muffin-cups/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/baking-cups/#product_3",
+          "name": "Cardboard Muffin Cups",
+          "sku": "CC-BC-003",
+          "description": "Cardboard Muffin Cups for safe baking and neat display. Get custom design, custom quote, food safe material, and free delivery in USA.",
+          "mpn": "81",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:56+00:00",
+              "description": "Cardboard Muffin Cups for safe baking and neat display. Get custom design, custom quote, food safe material, and free delivery in USA.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/Muffin-Cup-Packaging.jpg",
+              "width": "1080",
+              "height": "1080",
+              "caption": "Muffin Cup Packaging"
+            }
+          ]
+        }
       }
-    }
-  },
-  "/product/cardboard-coffee-cups/": {
-    "_source": "wc-product-export-30-7-2026-1785399443515.csv, product ID 70 (Cardboard Coffee Cups), column 'Meta: saswp_custom_schema_field'",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": 4.3,
-      "reviewCount": 66
     },
-    "review": {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": 4.3,
-        "bestRating": 5
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Edward Langley"
+    "/product-category/cup-sleeves/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product-category__cup-sleeves.html: ItemList block (page 1 of the archive)",
+      "items": {
+        "/product/cardboard-coffee-sleeves/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/cup-sleeves/#product_1",
+          "name": "Cardboard Coffee Sleeves",
+          "sku": "CC-CS-001",
+          "description": "Cardboard coffee sleeves for hot cups with better grip, heat comfort, custom design, custom quote, print options, and free delivery in USA.",
+          "mpn": "77",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:56+00:00",
+              "description": "Cardboard coffee sleeves for hot cups with better grip, heat comfort, custom design, custom quote, print options, and free delivery in USA.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/Cup-Sleeve-Packaging.jpg",
+              "width": "1080",
+              "height": "1080",
+              "caption": "Cup Sleeve Packaging"
+            }
+          ]
+        },
+        "/product/cardboard-cup-sleeves/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/cup-sleeves/#product_2",
+          "name": "Cardboard Cup Sleeves",
+          "sku": "CC-CS-002",
+          "description": "Hot drink cup sleeves made from sturdy paperboard to support grip and comfort in hand. Print options at Cardboard Cups with free delivery and custom design.",
+          "mpn": "78",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:56+00:00",
+              "description": "Hot drink cup sleeves made from sturdy paperboard to support grip and comfort in hand. Print options at Cardboard Cups with free delivery and custom design.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/Takeaway-Cup-Sleeve.jpg",
+              "width": "1080",
+              "height": "1080",
+              "caption": "Gloss Finish Cup Sleeve"
+            }
+          ]
+        }
       }
-    }
-  },
-  "/product/cardboard-mugs/": {
-    "_source": "wc-product-export-30-7-2026-1785399443515.csv, product ID 73 (Cardboard Mugs), column 'Meta: saswp_custom_schema_field'",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": 4.6,
-      "reviewCount": 73
     },
-    "review": {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": 4.6,
-        "bestRating": 5
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Arthur Collins"
-      }
-    }
-  },
-  "/product/christmas-cardboard-cups/": {
-    "_source": "wc-product-export-30-7-2026-1785399443515.csv, product ID 76 (Christmas Cardboard Cups), column 'Meta: saswp_custom_schema_field'",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": 4.8,
-      "reviewCount": 76
-    },
-    "review": {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": 4.8,
-        "bestRating": 5
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Henry Fletcher"
-      }
-    }
-  },
-  "/product/cardboard-baking-cups/": {
-    "_source": "wc-product-export-30-7-2026-1785399443515.csv, product ID 79 (Cardboard Baking Cups), column 'Meta: saswp_custom_schema_field'",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": 4.5,
-      "reviewCount": 71
-    },
-    "review": {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": 4.5,
-        "bestRating": 5
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Oliver Bennett"
+    "/product-category/cup-types/": {
+      "_source": "old WordPress page, migration crawl _migration/crawl/pages/product-category__cup-types.html: ItemList block (page 1 of the archive)",
+      "items": {
+        "/product/cardboard-cups-for-hot-drinks/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/cup-types/#product_1",
+          "name": "Cardboard Cups For Hot Drinks",
+          "sku": "CC-CT-002",
+          "description": "Cardboard cups for hot drinks to go in sizes with food safe board, heat-safe linings and print options for cafés and shops.",
+          "mpn": "65",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:55+00:00",
+              "description": "Cardboard cups for hot drinks to go in sizes with food safe board, heat-safe linings and print options for cafés and shops.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/premium-hot-drink-cup.jpg",
+              "width": "1080",
+              "height": "1080",
+              "caption": "premium hot drink cup"
+            }
+          ]
+        },
+        "/product/disposable-cardboard-cups/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/cup-types/#product_2",
+          "name": "Disposable Cardboard Cups",
+          "sku": "CC-CT-003",
+          "description": "Disposable cardboard cups for water, juice, coffee, tea, samples, and events with custom design, custom quote, print options, and free delivery in USA.",
+          "mpn": "66",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:55+00:00",
+              "description": "Disposable cardboard cups for water, juice, coffee, tea, samples, and events with custom design, custom quote, print options, and free delivery in USA.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/Restaurant-Paper-Cup.jpg",
+              "width": "1080",
+              "height": "1080",
+              "caption": "Restaurant Paper Cup"
+            }
+          ]
+        },
+        "/product/cardboard-cups-for-food/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/cup-types/#product_3",
+          "name": "Cardboard Cups For Food",
+          "sku": "CC-CT-004",
+          "description": "Cardboard Cups For Food designed for safe serving of snacks and meals. Includes free delivery, custom quote, and custom design.",
+          "mpn": "67",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:55+00:00",
+              "description": "Cardboard Cups For Food designed for safe serving of snacks and meals. Includes free delivery, custom quote, and custom design.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/small-dessert-portion-cups.jpg",
+              "width": "1080",
+              "height": "1080",
+              "caption": "small dessert portion cups"
+            }
+          ]
+        },
+        "/product/cardboard-soup-cups/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/cup-types/#product_4",
+          "name": "Cardboard Soup Cups",
+          "sku": "CC-CT-005",
+          "description": "Cardboard Soup Cups for takeaway and dine in use, built to handle heat and liquids. Get free delivery, custom quote, and custom design options.",
+          "mpn": "68",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:55+00:00",
+              "description": "Cardboard Soup Cups for takeaway and dine in use, built to handle heat and liquids. Get free delivery, custom quote, and custom design options.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/single-use-soup-cup.jpg",
+              "width": "1080",
+              "height": "1080",
+              "caption": "single use soup cup"
+            }
+          ]
+        },
+        "/product/cardboard-milkshake-cups/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/cup-types/#product_5",
+          "name": "Cardboard Milkshake Cups",
+          "sku": "CC-CT-006",
+          "description": "Cardboard milkshake cups for thick cold drinks with moisture barrier options, stable rims, and lid and straw fit standards for takeaway use.",
+          "mpn": "69",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:55+00:00",
+              "description": "Cardboard milkshake cups for thick cold drinks with moisture barrier options, stable rims, and lid and straw fit standards for takeaway use.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/milkshake-cup-for-cafes.jpg",
+              "width": "1080",
+              "height": "1080",
+              "caption": "milkshake cup for cafes"
+            }
+          ]
+        },
+        "/product/cardboard-coffee-cups/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/cup-types/#product_6",
+          "name": "Cardboard Coffee Cups",
+          "sku": "CC-CT-007",
+          "description": "Cardboard coffee cups for hot drinks, cafes, offices, and takeaway service with custom design, custom quote, print options, and free delivery in USA.",
+          "mpn": "70",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:55+00:00",
+              "description": "Cardboard coffee cups for hot drinks, cafes, offices, and takeaway service with custom design, custom quote, print options, and free delivery in USA.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/coffee-serving-cups.jpg",
+              "width": "1080",
+              "height": "1080",
+              "caption": "coffee serving cups"
+            }
+          ]
+        },
+        "/product/cardboard-coffee-cups-with-lids/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/cup-types/#product_7",
+          "name": "Cardboard Coffee Cups With Lids",
+          "sku": "CC-CT-008",
+          "description": "Cardboard coffee cups with lids for hot drinks. Food safe board, secure lid fit, lining options, custom printing cardboard Cups today.",
+          "mpn": "71",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:55+00:00",
+              "description": "Cardboard coffee cups with lids for hot drinks. Food safe board, secure lid fit, lining options, custom printing cardboard Cups today.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/Sip-Lid-Coffee-Cup.jpg",
+              "width": "1080",
+              "height": "1080",
+              "caption": "Sip Lid Coffee Cup"
+            }
+          ]
+        },
+        "/product/cardboard-tea-cups/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/cup-types/#product_8",
+          "name": "Cardboard Tea Cups",
+          "sku": "CC-CT-009",
+          "description": "Cardboard tea cups for black tea, herbal tea, milk tea, cafes, events, and takeaway service with custom design, custom quote, and free delivery in USA.",
+          "mpn": "72",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:55+00:00",
+              "description": "Cardboard tea cups for black tea, herbal tea, milk tea, cafes, events, and takeaway service with custom design, custom quote, and free delivery in USA.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/Cardboard-Tea-Cup.jpg",
+              "width": "1080",
+              "height": "1080",
+              "caption": "Cardboard Tea Cup"
+            }
+          ]
+        },
+        "/product/cardboard-mugs/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/cup-types/#product_9",
+          "name": "Cardboard Mugs",
+          "sku": "CC-CT-010",
+          "description": "Cardboard mugs for coffee, tea, events, and takeaway service. Get custom design, custom quote, print options, and free delivery in USA.",
+          "mpn": "73",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:55+00:00",
+              "description": "Cardboard mugs for coffee, tea, events, and takeaway service. Get custom design, custom quote, print options, and free delivery in USA.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/Takeaway-Cardboard-Mug.jpg",
+              "width": "1080",
+              "height": "1080",
+              "caption": "Takeaway Cardboard Mug"
+            }
+          ]
+        },
+        "/product/corrugated-paper-cups/": {
+          "@type": "Product",
+          "url": "https://cardboardcups.com/product-category/cup-types/#product_10",
+          "name": "Corrugated Paper Cups",
+          "sku": "CC-CT-011",
+          "description": "Corrugated paper cups with improved grip and reduced heat feel, built with strong rim forming for hot beverage service at Cardboard Cups.",
+          "mpn": "74",
+          "brand": {
+            "@type": "Brand",
+            "name": "Cardboard Cups"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": 1
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": {
+                "@type": "Person",
+                "name": "webmaster"
+              },
+              "datePublished": "2025-12-30T05:44:55+00:00",
+              "description": "Corrugated paper cups with improved grip and reduced heat feel, built with strong rim forming for hot beverage service at Cardboard Cups.",
+              "reviewRating": {
+                "@type": "Rating",
+                "bestRating": "5",
+                "ratingValue": "5",
+                "worstRating": "1"
+              }
+            }
+          ],
+          "image": [
+            {
+              "@type": "ImageObject",
+              "url": "https://cardboardcups.com/wp-content/uploads/2025/12/Corrugated-Coffee-Cups.jpg",
+              "width": "1080",
+              "height": "1080",
+              "caption": "Corrugated Coffee Cups"
+            }
+          ]
+        }
       }
     }
   }

@@ -16,7 +16,9 @@ const { INDEXABLE, REDIRECTS, NOINDEX_PAGES } = await import('../src/lib/routes.
 const { PRICE_FROM } = await import('../src/data/site.ts');
 const products = JSON.parse(await readFile(path.join(ROOT, 'src/data/products.json'), 'utf8'));
 const categories = JSON.parse(await readFile(path.join(ROOT, 'src/data/categories.json'), 'utf8'));
-const LEGACY_RATINGS = JSON.parse(await readFile(path.join(ROOT, 'src/data/legacy-ratings.json'), 'utf8'));
+const LEGACY = JSON.parse(await readFile(path.join(ROOT, 'src/data/legacy-ratings.json'), 'utf8'));
+const LEGACY_RATINGS = LEGACY.products;
+const LEGACY_LISTINGS = LEGACY.listings;
 
 const results = [];
 const check = (name, ok, detail = '') =>
@@ -213,11 +215,24 @@ for (const [url, { html }] of pages) {
       const text = JSON.stringify(n);
       // Ratings are allowed only where the old WordPress page had one
       // (src/data/legacy-ratings.json), and must match that data exactly.
-      const legacy = LEGACY_RATINGS[new URL(url, SITE).pathname];
+      const pathname = new URL(url, SITE).pathname;
+      const legacy = LEGACY_RATINGS[pathname];
+      const legacyList = LEGACY_LISTINGS[pathname];
       if (legacy && n['@type'] === 'Product') {
         if (JSON.stringify(n.aggregateRating) !== JSON.stringify(legacy.aggregateRating)
           || JSON.stringify(n.review) !== JSON.stringify(legacy.review)) {
           schemaProblems.push(`${url} restored rating does not match legacy-ratings.json`);
+        }
+      } else if (legacyList && n['@type'] === 'CollectionPage') {
+        const els = n.mainEntity?.itemListElement ?? [];
+        const rated = els.filter((li) => li.item);
+        if (rated.length !== Object.keys(legacyList.items).length) {
+          schemaProblems.push(`${url} has ${rated.length} rated list items, legacy-ratings.json has ${Object.keys(legacyList.items).length}`);
+        }
+        for (const li of els) {
+          const want = legacyList.items[new URL(li.url).pathname];
+          if (JSON.stringify(li.item) !== JSON.stringify(want)) schemaProblems.push(`${url} list item ${li.url} does not match legacy-ratings.json`);
+          if (li.item?.offers) schemaProblems.push(`${url} list item ${li.url} carries an offer`);
         }
       } else {
         for (const banned of ['aggregateRating', '"review"', 'ratingValue', 'reviewCount']) {
