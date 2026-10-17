@@ -129,10 +129,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return reply(request, false, 'That submission could not be read. Please try again.', 400);
   }
 
-  // Honeypot — a filled hidden field means a bot, answered with a plain success.
-  if (clean(form.get('company_url'), 200)) {
-    return reply(request, true, 'Thank you — your inquiry has been sent.', 200);
-  }
+  // Honeypot — a filled hidden field suggests a bot. The lead is still
+  // delivered, labelled "[Possible spam]", so a real enquiry is never lost.
+  const spamReason = clean(form.get('company_url'), 200) ? 'honeypot filled' : '';
+  if (spamReason) console.warn(`[quote] possible spam: ${spamReason}`);
 
   const back = safePath(clean(form.get('source'), 200));
 
@@ -180,16 +180,18 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const port = Number(env('SMTP_PORT') ?? 587);
   const user = env('SMTP_USER');
   const pass = env('SMTP_PASS');
-  const fromEmail = env('SMTP_FROM_EMAIL');
+  const fromEmail = env('SMTP_FROM_EMAIL') || user;
   const fromName = env('SMTP_FROM_NAME') ?? 'Cardboard Cups Website';
 
-  // A visitor who filled the form in good faith always lands on /thank-you/.
-  // Delivery problems are ours, not theirs — they are logged, never shown.
+  // Never tell a visitor "sent" when nothing was sent: they would wait for a
+  // reply that cannot come. The payload is logged so the lead can be recovered.
+  const failMessage =
+    'Sorry, your inquiry could not be sent just now. Please email info@cardboardcups.com and we will reply the same day.';
   if (!host || !user || !pass || !fromEmail) {
     console.error('[quote] SMTP environment is incomplete — inquiry NOT delivered', {
       name, email, phone, productName, source, message,
     });
-    return reply(request, true, 'Thank you — your inquiry has been sent.', 200, { product: productName });
+    return reply(request, false, failMessage, 503, { back });
   }
 
   const rows: [string, string][] = [
@@ -198,6 +200,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     ['Phone', phone || '—'],
     ['Product', productName || '—'],
     ['Submitted from', `${SITE_ORIGIN}${source || '/'}`],
+    ...(spamReason ? ([['Spam check', spamReason]] as [string, string][]) : []),
   ];
 
   try {
@@ -206,13 +209,17 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       port,
       secure: port === 465,
       auth: { user, pass },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
     });
     await transport.sendMail({
       from: { name: headerSafe(fromName), address: fromEmail },
       to: [...LEAD_RECIPIENTS],
       replyTo: { name: headerSafe(name), address: email },
       subject: headerSafe(
-        productName ? `Quote request — ${productName} — ${SITE_HOST}` : `Website inquiry from ${name} — ${SITE_HOST}`,
+        (spamReason ? '[Possible spam] ' : '') +
+        (productName ? `Quote request — ${productName} — ${SITE_HOST}` : `Website inquiry from ${name} — ${SITE_HOST}`),
       ),
       text: [...rows.map(([k, v]) => `${k}: ${v}`), '', 'Message:', message].join('\n'),
       html: [
@@ -224,12 +231,15 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       attachments,
     });
   } catch (err) {
-    // Same rule as above: the visitor still reaches /thank-you/; the payload is
-    // logged in full so a failed inquiry can be recovered from the runtime logs.
-    console.error('[quote] send failed — inquiry NOT delivered:', err, {
+    // The payload is logged in full so a failed inquiry can be recovered from
+    // the runtime logs, and the visitor is told to email instead.
+    console.error('[quote] send failed — inquiry NOT delivered:', err instanceof Error ? err.message : String(err), {
       name, email, phone, productName, source, message,
     });
+    return reply(request, false, failMessage, 503, { back });
   }
+
+  console.log(`[quote] delivered${spamReason ? ' (possible spam)' : ''}`);
 
   return reply(request, true, 'Thank you — your inquiry has been sent. We reply within one business day.', 200, { product: productName });
 };
