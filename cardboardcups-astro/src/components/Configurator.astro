@@ -24,7 +24,7 @@ interface Props {
   lead?: string;
 }
 
-const { products, current, category, heading = 'Build your quote', lead = 'Pick the cup, choose the spec, tell us the quantity. A written quote comes back within 24 hours.' } = Astro.props;
+const { products, current, category, heading = 'Design Your Custom Cardboard Cups', lead = 'Work through the step-by-step order form. Pick the cup, choose the spec and tell us the quantity, and a custom quote comes back within 24 hours.' } = Astro.props;
 const steps = stepsFor(category);
 const selected = current ?? products[0]?.slug;
 const total = steps.length + 2; // product + options + contact
@@ -33,7 +33,7 @@ const uid = `cfg-${category}`;
 
 <section class="cfg" id="configurator" data-cfg data-total={total}>
   <div class="cfg__head">
-    <p class="eyebrow">Quote configurator</p>
+    <p class="eyebrow">Build your order</p>
     <h2>{heading}</h2>
     <p class="cfg__lead">{lead}</p>
   </div>

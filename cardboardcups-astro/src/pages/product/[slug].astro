@@ -25,6 +25,7 @@ type Facts = {
   facts: { label: string; value: string }[];
   highlights: string[];
   metaTitle?: string;
+  h1?: string;
   metaDescription?: string;
 };
 const F = factsData as Record<string, Facts>;
@@ -86,7 +87,7 @@ const descriptionHtml = product.description
 const sections = [
   { id: 'overview', label: 'Overview' },
   ...(specs ? [{ id: 'specifications', label: 'Specifications' }] : []),
-  { id: 'configurator', label: 'Build a quote' },
+  { id: 'configurator', label: 'Design your cups' },
   ...(product.faqs.length ? [{ id: 'faqs', label: 'FAQs' }] : []),
   ...(related.length ? [{ id: 'related', label: 'Related' }] : []),
 ];
@@ -141,7 +142,7 @@ const sections = [
 
     <div class="product__summary">
       {category && <p class="eyebrow">{category.name}</p>}
-      <h1>{product.name}</h1>
+      <h1>{facts?.h1 ?? product.name}</h1>
       <p class="product__short">{product.shortDescription[0]}</p>
 
       {facts?.highlights?.length > 0 && (
@@ -255,7 +256,7 @@ const sections = [
 
   <section class="section section--tight">
     <div class="container">
-      <Configurator products={configProducts} current={product.slug} category={product.category} heading={`Build a quote for ${product.name.toLowerCase()}`} />
+      <Configurator products={configProducts} current={product.slug} category={product.category} heading={`Design Your Custom ${product.name}`} />
     </div>
   </section>
 
@@ -360,6 +361,9 @@ const sections = [
   .jump { position: sticky; top: 91px; z-index: 40; background: rgb(255 253 249 / 94%); backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
   .jump__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; }
   .jump ul { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
+  .jump nav { min-width: 0; flex: 1 1 auto; }
+  .jump ul { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .jump ul::-webkit-scrollbar { display: none; }
   .jump li { margin: 0; }
   .jump a:not(.btn) { display: inline-block; padding: 8px 12px; font-size: 14px; font-weight: 700; color: var(--ink-2); text-decoration: none; border-radius: var(--radius-pill); white-space: nowrap; }
   .jump a:not(.btn):hover, .jump a[aria-current='true'] { background: var(--cream); color: var(--kraft-deep); }

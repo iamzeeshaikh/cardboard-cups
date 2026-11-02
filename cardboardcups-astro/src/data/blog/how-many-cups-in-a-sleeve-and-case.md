@@ -89,6 +89,6 @@ A case of 1,000 cups takes up more room than most new cafes expect. Measure your
 
 **How many cups are in a case?** Commonly 1,000 in 20 sleeves for standard hot cups, and 500 to 1,000 for double or ripple wall.
 
-**How much do custom printed cups cost?** It depends on quantity, size, wall, lining and print. Send your specification for a written quote within 24 hours.
+**How much do custom printed cups cost?** It depends on quantity, size, wall, lining and print. Send your specification for a custom quote within 24 hours.
 
 Send us your sizes, quantities and logo through the quote form. We will reply with case counts, a print recommendation and a price per cup.

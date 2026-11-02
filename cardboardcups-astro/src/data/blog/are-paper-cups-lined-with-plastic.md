@@ -54,7 +54,7 @@ When you order, ask for:
 - The lining type for each cup in the order, listed separately for drinks cups and food cups.
 - Food-contact compliance documents for the market where the cups will be used.
 
-We provide the lining and material details for every cup on the written quote. Ask for any compliance document your market requires before the order is confirmed.
+We provide the lining and material details for every cup on the custom quote. Ask for any compliance document your market requires before the order is confirmed.
 
 ## Do paper cups release microplastics?
 

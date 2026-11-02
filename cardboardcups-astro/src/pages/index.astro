@@ -6,6 +6,7 @@ import SmartImage from '../components/SmartImage.astro';
 import Faq from '../components/Faq.astro';
 import CtaSection from '../components/CtaSection.astro';
 import SectionHead from '../components/SectionHead.astro';
+import Configurator from '../components/Configurator.astro';
 import products from '../data/products.json';
 import categories from '../data/categories.json';
 import facts from '../data/content/products-facts.json';
@@ -19,6 +20,14 @@ const F = facts as Facts;
 
 const bySlug = new Map(products.map((p) => [p.slug, p]));
 const rangeItems = RANGE.slugs.map((s) => bySlug.get(s)!).filter(Boolean);
+// Design Your Custom Cardboard Cups on the home page: the cup-types range, whose
+// option steps (size, wall, lining, print) fit every cup in it.
+// Eight of the most asked-for cups keep the first step short on phones.
+const cupTypes = new Set(categories.find((c) => c.slug === 'cup-types')?.products ?? []);
+const designProducts = [
+  'cardboard-cups-for-hot-drinks', 'cardboard-coffee-cups', 'cardboard-coffee-cups-with-lids', 'double-wall-cardboard-cups',
+  'single-wall-cardboard-cups', 'cardboard-tea-cups', 'small-cardboard-cups', 'disposable-cardboard-cups',
+].filter((s) => cupTypes.has(s)).map((s) => bySlug.get(s)!).filter(Boolean);
 const chipsFor = (slug: string) =>
   (F[slug]?.facts ?? [])
     .filter((f) => ['Sizes', 'Wall', 'Fit', 'Oven safe'].includes(f.label))
@@ -155,6 +164,13 @@ const HERO_IMG_3 = '/wp-content/uploads/2025/12/Heat-Protection-Cup-Sleeve.jpg';
     </div>
   </section>
 
+  {/* ------------------------------------------------------------ design your cups */}
+  <section class="section section--tight">
+    <div class="container">
+      <Configurator products={designProducts} category="cup-types" heading="Design Your Custom Cardboard Cups" />
+    </div>
+  </section>
+
   {/* ------------------------------------------------------------ printing */}
   <section class="section">
     <div class="container split split--reverse">
@@ -184,7 +200,7 @@ const HERO_IMG_3 = '/wp-content/uploads/2025/12/Heat-Protection-Cup-Sleeve.jpg';
         {home.industries.map((it) => (
           <li class="industry reveal">
             <h3>{it.title}</h3>
-            <p>{it.body}</p>
+            <p set:html={it.body} />
           </li>
         ))}
       </ul>
