@@ -2,6 +2,8 @@
  * The canonical list of indexable URLs. Used by the sitemap and by the
  * validation suite, so the two can never drift apart.
  */
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import products from '../data/products.json' with { type: 'json' };
 import categories from '../data/categories.json' with { type: 'json' };
 
@@ -16,22 +18,19 @@ export const STATIC_PAGES = [
 ];
 
 /**
- * Blog listing plus one URL per markdown file in src/data/blog/. Kept as a
- * static list (not a glob) because this module is imported by astro.config.
+ * Blog listing plus one URL per markdown file in src/data/blog/ (filename minus
+ * .md is the slug, exactly as src/lib/blog.ts builds them). Read from disk
+ * rather than import.meta.glob because this module is imported by astro.config
+ * and by the node QA scripts, where the glob does not exist. Only ever
+ * evaluated at build time or from the app root, never in a deployed function.
  */
+const BLOG_DIR = join(process.cwd(), 'src', 'data', 'blog');
 export const BLOG_PAGES = [
   '/blog/',
-  '/blog/what-is-the-cardboard-sleeve-on-a-coffee-cup-called/',
-  '/blog/cardboard-cup-sizes-and-uses/',
-  '/blog/how-to-order-custom-printed-cups-wholesale/',
-  '/blog/cardboard-cups-with-lids-for-takeaway-service/',
-  '/blog/single-wall-and-corrugated-cardboard-cups-compared/',
-  '/blog/cardboard-vs-paper-cups/',
-  '/blog/are-cardboard-cups-recyclable-or-compostable/',
-  '/blog/are-paper-cups-lined-with-plastic/',
-  '/blog/can-cardboard-cups-go-in-the-microwave/',
-  '/blog/how-cardboard-cups-are-made-and-printed/',
-  '/blog/how-many-cups-in-a-sleeve-and-case/',
+  ...(existsSync(BLOG_DIR) ? readdirSync(BLOG_DIR) : [])
+    .filter((f) => f.endsWith('.md') && !f.startsWith('.'))
+    .sort()
+    .map((f) => `/blog/${f.replace(/\.md$/, '')}/`),
 ];
 
 /**

@@ -4,7 +4,8 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SmartImage from '../../components/SmartImage.astro';
 import CtaSection from '../../components/CtaSection.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
-import { breadcrumbs, blogPosting } from '../../lib/schema';
+import Faq from '../../components/Faq.astro';
+import { breadcrumbs, blogPosting, faqPage } from '../../lib/schema';
 import { BLOG_POSTS } from '../../lib/blog';
 import { CTA } from '../../data/site';
 
@@ -14,6 +15,8 @@ export function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = post;
+// Frontmatter answers are plain text; wrap them so the accordion's paragraph styles apply.
+const faqs = (post.faqs ?? []).map((f) => ({ question: f.question, answer: /^\s*</.test(f.answer) ? f.answer : `<p>${f.answer}</p>` }));
 const others = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: post.title }];
@@ -28,6 +31,7 @@ const published = new Date(post.date + 'T12:00:00Z').toLocaleDateString('en-US',
   schema={[
     blogPosting({ title: post.title, description: post.metaDescription, url: post.url, image: post.image, date: post.date }),
     breadcrumbs(crumbs),
+    faqPage(faqs),
   ]}
 >
   <section class="page-hero">
@@ -45,6 +49,12 @@ const published = new Date(post.date + 'T12:00:00Z').toLocaleDateString('en-US',
         <SmartImage src={post.image} alt={post.imageAlt} sizes="(max-width: 900px) 92vw, 800px" loading="eager" fetchpriority="high" ratio="16/9" class="post__hero" />
         <div class="post__body prose">
           <Content />
+          {faqs.length > 0 && (
+            <Fragment>
+              <h2 id="faqs">Frequently asked questions</h2>
+              <Faq items={faqs} headingLevel={3} />
+            </Fragment>
+          )}
         </div>
         <div class="post__author">
           <span class="post__author-k">Written by</span>
@@ -84,6 +94,7 @@ const published = new Date(post.date + 'T12:00:00Z').toLocaleDateString('en-US',
   .post__body :global(h3) { font-size: 20px; }
   .post__body :global(p), .post__body :global(li) { line-height: 1.75; }
   .post__body :global(img) { border-radius: var(--radius); }
+  .post__body :global(.faq__q) { margin: 0; font-size: 16px; }
   .post__author { display: grid; gap: 4px; margin-top: 40px; padding: 20px 22px; background: var(--cream); border-radius: 12px; font-size: 14px; color: var(--muted); }
   .post__author-k { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--kraft-deep); }
   .post__author strong { font-size: 16px; }

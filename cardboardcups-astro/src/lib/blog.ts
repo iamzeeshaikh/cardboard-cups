@@ -12,6 +12,8 @@ export interface BlogPostModule {
     date: string;
     image: string;
     imageAlt: string;
+    /** Optional FAQ list; rendered under the article and emitted as FAQPage schema. */
+    faqs?: { question: string; answer: string }[];
   };
   Content: any;
 }
